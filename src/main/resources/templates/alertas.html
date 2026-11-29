@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alertas | SIGI</title>
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#eaf1fa,#f5f8fd); color: #172b4d; }
@@ -113,6 +115,14 @@
         .btn-ir { width: 100%; margin-top: 4px; background: #1560b8; color: white; border: none; padding: 11px; border-radius: 7px; font-size: 15px; cursor: pointer; }
         .btn-ignorar { width: 100%; margin-top: 8px; background: white; color: #52667f; border: 1px solid #c9d7e8; padding: 10px; border-radius: 7px; font-size: 15px; cursor: pointer; }
         .zuri.cerrado .zuri-body { display: none; }
+        .zuri-chat { max-height: 340px; overflow-y: auto; margin-bottom: 10px; }
+        .zuri-msg { white-space: pre-wrap; }
+        .zuri-msg.usuario { background: #ffffff; margin-left: 30px; }
+        .zuri-msg.pensando { color: #52667f; font-style: italic; }
+        .zuri-msg.error { background: #fdecec; border-color: #f3c4c4; color: #8a1f1f; }
+        .zuri-form textarea { width: 100%; resize: vertical; min-height: 54px; padding: 9px; border: 1px solid #c9d7e8; border-radius: 7px; font-family: Arial, sans-serif; font-size: 14px; }
+        .zuri-form .btn-ir:disabled { background: #8fa9c9; cursor: wait; }
+        .zuri-aviso { margin-top: 8px; font-size: 12px; color: #71839b; }
 
         @media (max-width: 1100px) {
             .zuri { position: static; width: 100%; margin: 0 0 18px; border-radius: 14px; }
@@ -258,22 +268,88 @@
                 <button class="min" type="button" onclick="document.getElementById('zuri').classList.toggle('cerrado')">−</button>
             </div>
             <div class="zuri-body">
-                <div class="zuri-msg">
-                    ¡Hola! He analizado las alertas y noté que los casos C-001 y C-002 requieren atención urgente por plazos vencidos y documentos faltantes. ¿Te gustaría revisarlos?
+                <div class="zuri-chat" id="zuri-chat">
+                    <div class="zuri-msg">¡Hola! Soy Zuri. Pregúntame sobre el trámite de incapacidades y licencias: documentos que se piden, plazos, porcentajes de pago o estados de un caso.</div>
                 </div>
-                <div class="zuri-msg">
-                    Resumen de riesgos prioritarios para los casos:
-                    <strong>C-001</strong>
-                    <ul><li>Documentos faltantes</li></ul>
-                    <strong>C-002</strong>
-                    <ul><li>Plazo de radicación próximo</li></ul>
-                </div>
-                <button class="btn-ir" type="button">Ir a documentos del caso C-001</button>
-                <button class="btn-ignorar" type="button">Ignorar sugerencia</button>
+                <form class="zuri-form" id="zuri-form">
+                    <textarea id="zuri-input" placeholder="Escribe tu pregunta... (Enter para enviar)" maxlength="1500" required></textarea>
+                    <button class="btn-ir" id="zuri-enviar" type="submit">Enviar</button>
+                </form>
+                <p class="zuri-aviso">Zuri es un apoyo y puede equivocarse. Valida la información antes de usarla.</p>
             </div>
         </aside>
 
     </div>
 </div>
+<script>
+    // Asistente Zuri: envía la conversación a /api/zuri/chat y muestra la respuesta.
+    (function () {
+        const chat = document.getElementById('zuri-chat');
+        const form = document.getElementById('zuri-form');
+        const input = document.getElementById('zuri-input');
+        const boton = document.getElementById('zuri-enviar');
+        const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+        const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+        const historial = []; // [{ rol: "usuario" | "zuri", contenido: "..." }]
+
+        function agregarMensaje(texto, clase) {
+            const div = document.createElement('div');
+            div.className = 'zuri-msg' + (clase ? ' ' + clase : '');
+            div.textContent = texto; // textContent evita inyectar HTML
+            chat.appendChild(div);
+            chat.scrollTop = chat.scrollHeight;
+            return div;
+        }
+
+        async function enviar() {
+            const pregunta = input.value.trim();
+            if (!pregunta) return;
+
+            agregarMensaje(pregunta, 'usuario');
+            historial.push({ rol: 'usuario', contenido: pregunta });
+            input.value = '';
+            boton.disabled = true;
+            const pensando = agregarMensaje('Zuri está pensando…', 'pensando');
+
+            try {
+                const resp = await fetch('/api/zuri/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', [csrfHeader]: csrfToken },
+                    body: JSON.stringify({ mensajes: historial })
+                });
+                const datos = await resp.json().catch(() => ({}));
+                pensando.remove();
+
+                if (resp.ok && datos.respuesta) {
+                    agregarMensaje(datos.respuesta);
+                    historial.push({ rol: 'zuri', contenido: datos.respuesta });
+                } else {
+                    historial.pop(); // la pregunta no obtuvo respuesta; no la guardamos
+                    agregarMensaje(datos.error || 'No pude responder. Recarga la página e inténtalo de nuevo.', 'error');
+                }
+            } catch (e) {
+                pensando.remove();
+                historial.pop();
+                agregarMensaje('No hay conexión con el servidor de SIGI.', 'error');
+            } finally {
+                boton.disabled = false;
+                input.focus();
+            }
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            enviar();
+        });
+
+        // Enter envía; Shift+Enter hace salto de línea.
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                if (!boton.disabled) enviar();
+            }
+        });
+    })();
+</script>
 </body>
-</html>
+</html>
