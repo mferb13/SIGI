@@ -269,7 +269,7 @@
             </div>
             <div class="zuri-body">
                 <div class="zuri-chat" id="zuri-chat">
-                    <div class="zuri-msg">¡Hola! Soy Zuri. Pregúntame sobre el trámite de incapacidades y licencias: documentos que se piden, plazos, porcentajes de pago o estados de un caso.</div>
+                    <div class="zuri-msg">¡Hola! Soy Zuri. Reviso las alertas pendientes y te ayudo con el trámite de incapacidades y licencias. También puedes preguntarme qué caso atender primero.</div>
                 </div>
                 <form class="zuri-form" id="zuri-form">
                     <textarea id="zuri-input" placeholder="Escribe tu pregunta... (Enter para enviar)" maxlength="1500" required></textarea>
@@ -336,6 +336,31 @@
                 input.focus();
             }
         }
+
+        // Al abrir la pantalla, Zuri revisa las alertas pendientes y muestra un resumen.
+        async function cargarResumen() {
+            boton.disabled = true;
+            const pensando = agregarMensaje('Zuri está revisando las alertas pendientes…', 'pensando');
+            try {
+                const resp = await fetch('/api/zuri/resumen');
+                const datos = await resp.json().catch(() => ({}));
+                pensando.remove();
+                if (resp.ok && datos.respuesta) {
+                    agregarMensaje(datos.respuesta);
+                    // Se guarda en el historial para poder preguntar sobre el resumen ("¿y el segundo caso?").
+                    historial.push({ rol: 'zuri', contenido: datos.respuesta });
+                } else {
+                    agregarMensaje(datos.error || 'No pude revisar las alertas. Puedes hacerme preguntas igualmente.', 'error');
+                }
+            } catch (e) {
+                pensando.remove();
+                agregarMensaje('No hay conexión con el servidor de SIGI.', 'error');
+            } finally {
+                boton.disabled = false;
+            }
+        }
+
+        cargarResumen();
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
