@@ -1,7 +1,9 @@
 
 package com.intek.sigi.services.incapacidad;
 
+import com.intek.sigi.entities.Caso;
 import com.intek.sigi.entities.Incapacidad;
+import com.intek.sigi.repositories.CasoRepository;
 import com.intek.sigi.repositories.IncapacidadRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,14 +15,27 @@ import java.util.List;
 public class IncapacidadService {
 
     private final IncapacidadRepository repository;
+    private final CasoRepository casoRepository;
 
-    public IncapacidadService(IncapacidadRepository repository) {
+    public IncapacidadService(
+            IncapacidadRepository repository,
+            CasoRepository casoRepository) {
         this.repository = repository;
+        this.casoRepository = casoRepository;
     }
 
     public Incapacidad registrar(Incapacidad incapacidad) {
         validar(incapacidad);
+
+        Caso caso = casoRepository.findById(incapacidad.getIdCaso())
+                .orElseThrow(() ->
+                        new RuntimeException("Caso no encontrado: "
+                                + incapacidad.getIdCaso()));
+
+        incapacidad.setCaso(caso);
+        incapacidad.setIdCaso(caso.getIdCaso());
         incapacidad.setOrigen(incapacidad.getOrigen().trim());
+
         return repository.save(incapacidad);
     }
 
@@ -35,7 +50,8 @@ public class IncapacidadService {
 
         return repository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Incapacidad no encontrada: " + id));
+                        new RuntimeException(
+                                "Incapacidad no encontrada: " + id));
     }
 
     public Incapacidad actualizar(Long id, Incapacidad datos) {
@@ -57,17 +73,20 @@ public class IncapacidadService {
 
     private void validar(Incapacidad incapacidad) {
         if (incapacidad == null) {
-            throw new IllegalArgumentException("Los datos son obligatorios");
+            throw new IllegalArgumentException(
+                    "Los datos son obligatorios");
         }
 
-        if (incapacidad.getIdCaso() == null ||
-                incapacidad.getIdCaso() <= 0) {
-            throw new IllegalArgumentException("El ID del caso es obligatorio");
+        if (incapacidad.getIdCaso() == null
+                || incapacidad.getIdCaso() <= 0) {
+            throw new IllegalArgumentException(
+                    "El ID del caso es obligatorio");
         }
 
-        if (incapacidad.getOrigen() == null ||
-                incapacidad.getOrigen().isBlank()) {
-            throw new IllegalArgumentException("El origen es obligatorio");
+        if (incapacidad.getOrigen() == null
+                || incapacidad.getOrigen().isBlank()) {
+            throw new IllegalArgumentException(
+                    "El origen es obligatorio");
         }
 
         if (incapacidad.getOrigen().trim().length() > 30) {
@@ -78,7 +97,8 @@ public class IncapacidadService {
 
     private void validarId(Long id) {
         if (id == null || id <= 0) {
-            throw new IllegalArgumentException("El ID no es válido");
+            throw new IllegalArgumentException(
+                    "El ID no es válido");
         }
     }
 }
