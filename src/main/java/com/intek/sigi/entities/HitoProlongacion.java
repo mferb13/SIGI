@@ -1,3 +1,4 @@
+
 package com.intek.sigi.entities;
 
 import jakarta.persistence.*;
