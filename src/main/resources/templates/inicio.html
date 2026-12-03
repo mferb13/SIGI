@@ -7,9 +7,7 @@
     <title>Panel principal | INTEK Salud</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -196,6 +194,27 @@
             box-shadow: 0 3px 10px rgba(30, 60, 100, .05);
         }
 
+        /* Tarjetas clicables */
+        .tarjeta-enlace {
+            display: block;
+            min-width: 0;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .tarjeta-enlace:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(30, 60, 100, .12);
+        }
+
+        .tarjeta-enlace:focus-visible {
+            outline: 3px solid #1768c4;
+            outline-offset: 3px;
+        }
+
         .tarjeta p {
             margin: 0 0 12px;
             color: #60738d;
@@ -214,21 +233,10 @@
             color: #71839b;
         }
 
-        .azul {
-            border-top: 4px solid #3484db;
-        }
-
-        .verde {
-            border-top: 4px solid #48b98a;
-        }
-
-        .morado {
-            border-top: 4px solid #9670d5;
-        }
-
-        .amarillo {
-            border-top: 4px solid #e8bd4c;
-        }
+        .azul { border-top: 4px solid #3484db; }
+        .verde { border-top: 4px solid #48b98a; }
+        .morado { border-top: 4px solid #9670d5; }
+        .amarillo { border-top: 4px solid #e8bd4c; }
 
         .paneles {
             display: grid;
@@ -410,41 +418,19 @@
         }
 
         @media (max-width: 700px) {
-            .contenedor {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .menu {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .barra-superior {
-                padding: 15px;
-                flex-wrap: wrap;
-            }
-
-            .buscador {
-                width: 100%;
-            }
-
-            main {
-                padding: 18px;
-            }
+            .contenedor { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .barra-superior { padding: 15px; flex-wrap: wrap; }
+            .buscador { width: 100%; }
+            main { padding: 18px; }
 
             .estadisticas,
             .paneles {
                 grid-template-columns: 1fr;
             }
 
-            .panel-asistente {
-                grid-column: auto;
-            }
-
+            .panel-asistente { grid-column: auto; }
             .encabezado {
                 align-items: flex-start;
                 flex-direction: column;
@@ -535,7 +521,7 @@
                     <p>Resumen general del sistema</p>
                 </div>
 
-                <a class="boton" href="/casos">
+                <a class="boton" href="/incapacidades/registro">
                     + Registrar nuevo caso
                 </a>
 
@@ -545,46 +531,55 @@
 
             <section class="estadisticas">
 
-                <article class="tarjeta azul">
-                    <p>Casos registrados</p>
-                    <h2 id="totalCasos">—</h2>
-                    <small>Registros existentes en el sistema</small>
-                </article>
+                <a href="/casos" class="tarjeta-enlace"
+                   aria-label="Consultar todos los casos">
+                    <article class="tarjeta azul">
+                        <p>Casos registrados</p>
+                        <h2 id="totalCasos">—</h2>
+                        <small>Ver todos los casos registrados</small>
+                    </article>
+                </a>
 
-                <article class="tarjeta verde">
-                    <p>Radicados</p>
-                    <h2 id="casosRadicados">—</h2>
-                    <small>Casos con estado radicado</small>
-                </article>
+                <a href="/casos?estado=RADICADO" class="tarjeta-enlace"
+                   aria-label="Consultar casos radicados">
+                    <article class="tarjeta verde">
+                        <p>Radicados</p>
+                        <h2 id="casosRadicados">—</h2>
+                        <small>Consultar casos radicados</small>
+                    </article>
+                </a>
 
-                <article class="tarjeta morado">
-                    <p>En revisión</p>
-                    <h2 id="casosRevision">—</h2>
-                    <small>Casos en proceso de revisión</small>
-                </article>
+                <a href="/casos?estado=EN%20REVISION" class="tarjeta-enlace"
+                   aria-label="Consultar casos en revisión">
+                    <article class="tarjeta morado">
+                        <p>En revisión</p>
+                        <h2 id="casosRevision">—</h2>
+                        <small>Consultar casos en revisión</small>
+                    </article>
+                </a>
 
-                <article class="tarjeta amarillo">
-                    <p>Pendientes</p>
-                    <h2 id="casosPendientes">—</h2>
-                    <small>Casos con estado pendiente</small>
-                </article>
+                <a href="/casos?estado=PENDIENTE" class="tarjeta-enlace"
+                   aria-label="Consultar casos pendientes">
+                    <article class="tarjeta amarillo">
+                        <p>Pendientes</p>
+                        <h2 id="casosPendientes">—</h2>
+                        <small>Consultar casos pendientes</small>
+                    </article>
+                </a>
 
             </section>
 
             <section class="paneles">
 
                 <article class="panel">
-
                     <h3>Casos registrados por mes</h3>
 
                     <div class="grafico" id="graficoMensual">
                         <div class="vacio">Cargando información...</div>
                     </div>
-
                 </article>
 
                 <article class="panel">
-
                     <h3>Distribución por tipo de novedad</h3>
 
                     <div class="distribucion">
@@ -598,15 +593,12 @@
                         </div>
 
                     </div>
-
                 </article>
 
                 <article class="panel panel-asistente">
-
                     <h3>🤖 Zuri, Asistente Ejecutivo</h3>
 
                     <div class="asistente">
-
                         ¡Hola! Soy Zuri, tu asistente de INTEK Salud.
 
                         <p>
@@ -617,21 +609,17 @@
                         <button type="button" id="btnPrioridades">
                             Revisar resumen de casos
                         </button>
-
                     </div>
-
                 </article>
 
             </section>
 
             <section class="panel actividad">
-
                 <h3>Actividad reciente</h3>
 
                 <div id="actividadReciente">
                     <div class="vacio">Cargando información...</div>
                 </div>
-
             </section>
 
         </main>
@@ -645,27 +633,22 @@
     const API_CASOS = "/api/casos";
 
     function normalizar(texto) {
-
         return String(texto || "")
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .trim()
             .toUpperCase();
-
     }
 
     function fechaValida(fecha) {
-
         if (!fecha) return null;
 
         const d = new Date(`${fecha}T00:00:00`);
 
         return Number.isNaN(d.getTime()) ? null : d;
-
     }
 
     function formatoFecha(fecha) {
-
         if (!fecha) return "Fecha no disponible";
 
         const p = String(fecha).split("-");
@@ -673,15 +656,12 @@
         return p.length === 3
             ? `${p[2]}/${p[1]}/${p[0]}`
             : fecha;
-
     }
 
     function contarEstado(casos, estados) {
-
         return casos.filter(c =>
             estados.includes(normalizar(c.estado))
         ).length;
-
     }
 
     function pintarEstadisticas(casos) {
@@ -700,17 +680,14 @@
         document.getElementById("casosPendientes").textContent =
             contarEstado(casos, ["PENDIENTE", "PENDIENTES"])
                 .toLocaleString("es-CO");
-
     }
 
     function pintarGraficoMensual(casos) {
 
         const cont = document.getElementById("graficoMensual");
-
         cont.innerHTML = "";
 
         const hoy = new Date();
-
         const meses = [];
 
         for (let i = 5; i >= 0; i--) {
@@ -730,7 +707,6 @@
                 ).replace(".", ""),
                 cantidad: 0
             });
-
         }
 
         casos.forEach(c => {
@@ -747,7 +723,6 @@
             );
 
             if (m) m.cantidad++;
-
         });
 
         const max = Math.max(
@@ -766,10 +741,8 @@
 
             const bar = document.createElement("div");
             bar.className = "barra";
-
             bar.style.height =
                 `${Math.max(3, (m.cantidad / max) * 155)}px`;
-
             bar.title = `${m.etiqueta}: ${m.cantidad} casos`;
 
             const label = document.createElement("div");
@@ -777,19 +750,14 @@
             label.textContent = m.etiqueta;
 
             col.append(val, bar, label);
-
             cont.appendChild(col);
-
         });
-
     }
 
     function pintarDistribucion(casos) {
 
         const ley = document.getElementById("leyendaDistribucion");
-
         const graf = document.getElementById("graficoDistribucion");
-
         const total = casos.length;
 
         document.getElementById("totalDistribucion").textContent = total;
@@ -797,11 +765,8 @@
         const conteos = {};
 
         casos.forEach(c => {
-
             const tipo = c.codigoTipoNovedad || "Sin tipo";
-
             conteos[tipo] = (conteos[tipo] || 0) + 1;
-
         });
 
         const items = Object.entries(conteos)
@@ -825,7 +790,6 @@
                 '<div class="vacio">No hay casos para mostrar.</div>';
 
             return;
-
         }
 
         let acum = 0;
@@ -833,13 +797,10 @@
         const segmentos = items.map((it, i) => {
 
             const p = it[1] / total * 100;
-
             const inicio = acum;
-
             acum += p;
 
             return `${colores[i % colores.length]} ${inicio}% ${acum}%`;
-
         });
 
         graf.style.background =
@@ -850,17 +811,13 @@
         items.slice(0, 6).forEach((it, i) => {
 
             const fila = document.createElement("div");
-
             fila.className = "leyenda-item";
 
             const nombre = document.createElement("span");
-
             const punto = document.createElement("i");
 
             punto.className = "punto";
-
-            punto.style.background =
-                colores[i % colores.length];
+            punto.style.background = colores[i % colores.length];
 
             nombre.append(
                 punto,
@@ -868,22 +825,17 @@
             );
 
             const pct = document.createElement("strong");
-
             pct.textContent =
                 `${Math.round(it[1] / total * 100)}%`;
 
             fila.append(nombre, pct);
-
             ley.appendChild(fila);
-
         });
-
     }
 
     function pintarActividad(casos) {
 
         const cont = document.getElementById("actividadReciente");
-
         cont.innerHTML = "";
 
         const recientes = [...casos]
@@ -909,13 +861,11 @@
                 '<div class="vacio">Todavía no hay casos registrados.</div>';
 
             return;
-
         }
 
         recientes.forEach(c => {
 
             const fila = document.createElement("div");
-
             fila.className = "actividad-item";
 
             const desc = document.createElement("span");
@@ -924,7 +874,6 @@
                 `📁 Caso ${c.consecutivo || c.idCaso} · ${c.estado || "Sin estado"}`;
 
             const fecha = document.createElement("span");
-
             fecha.className = "fecha-actividad";
 
             fecha.textContent = formatoFecha(
@@ -932,11 +881,8 @@
             );
 
             fila.append(desc, fecha);
-
             cont.appendChild(fila);
-
         });
-
     }
 
     async function cargarPanel() {
@@ -953,33 +899,25 @@
             });
 
             if (!r.ok) {
-
                 throw new Error(
                     `No se pudieron consultar los casos (HTTP ${r.status}).`
                 );
-
             }
 
             const datos = await r.json();
 
             if (!Array.isArray(datos)) {
-
                 throw new Error(
                     "La respuesta de /api/casos no tiene el formato esperado."
                 );
-
             }
 
             pintarEstadisticas(datos);
-
             pintarGraficoMensual(datos);
-
             pintarDistribucion(datos);
-
             pintarActividad(datos);
 
             msg.className = "mensaje";
-
             msg.textContent = "";
 
         } catch (e) {
@@ -997,9 +935,7 @@
                 "casosRevision",
                 "casosPendientes"
             ].forEach(id => {
-
                 document.getElementById(id).textContent = "—";
-
             });
 
             document.getElementById("graficoMensual").innerHTML =
@@ -1010,9 +946,7 @@
 
             document.getElementById("actividadReciente").innerHTML =
                 '<div class="vacio">No fue posible cargar los datos.</div>';
-
         }
-
     }
 
     document.getElementById("btnPrioridades")
@@ -1025,7 +959,6 @@ Pendientes: ${document.getElementById("casosPendientes").textContent}
 
 Para revisar un caso, ingresa al módulo Casos.`
             );
-
         });
 
     document.getElementById("buscadorGlobal")
@@ -1036,14 +969,10 @@ Para revisar un caso, ingresa al módulo Casos.`
                 const q = e.target.value.trim();
 
                 if (q) {
-
                     window.location.href =
                         `/casos?consecutivo=${encodeURIComponent(q)}&colaborador=${encodeURIComponent(q)}`;
-
                 }
-
             }
-
         });
 
     cargarPanel();
