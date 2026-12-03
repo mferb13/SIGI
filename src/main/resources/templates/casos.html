@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casos | INTEK Salud</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            color: #172b4d;
+        }
+
+        .contenedor { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 235px;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #174b87;
+            padding: 0 12px 30px;
+        }
+
+        .logo span {
+            display: block;
+            font-size: 12px;
+            color: #71839b;
+            font-weight: normal;
+        }
+
+        .menu a {
+            display: block;
+            padding: 13px 12px;
+            margin-bottom: 5px;
+            text-decoration: none;
+            color: #344966;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .menu a:hover, .menu a.activo {
+            background: #dcecff;
+            color: #1457a0;
+        }
+
+        .contenido { flex: 1; min-width: 0; }
+
+        .barra-superior {
+            min-height: 75px;
+            background: #f7faff;
+            border-bottom: 1px solid #dce5f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            gap: 20px;
+        }
+
+        .buscador {
+            width: 55%;
+            padding: 12px 18px;
+            border: 1px solid #c9d7e8;
+            border-radius: 25px;
+            font-size: 14px;
+            background: #e9f0f9;
+        }
+
+        .usuario { font-size: 14px; font-weight: bold; }
+
+        .usuario span {
+            display: block;
+            color: #71839b;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        main { padding: 30px; }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
+
+        .encabezado p { margin: 0; color: #71839b; }
+
+        .boton {
+            background: #1768c4;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 17px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .boton:hover { background: #1256a3; }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .estadistica {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
+        .estadistica p {
+            margin: 0 0 10px;
+            color: #60738d;
+            font-size: 13px;
+        }
+
+        .estadistica h2 { margin: 0; font-size: 25px; }
+
+        .panel {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
+        .filtros {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .filtros input, .filtros select {
+            width: 100%;
+            min-width: 0;
+            padding: 11px;
+            border: 1px solid #cbd7e5;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #344966;
+        }
+
+        .boton-secundario {
+            background: #edf3fa;
+            color: #344966;
+            border: 1px solid #cbd7e5;
+            border-radius: 9px;
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        .boton-buscar {
+            background: #1768c4;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 11px;
+            cursor: pointer;
+        }
+
+        .tabla-contenedor {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            overflow-x: auto;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        thead { background: #eaf1fa; }
+
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #263b5b;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-top: 1px solid #e5ebf2;
+            font-size: 13px;
+        }
+
+        tbody tr:hover { background: #f7faff; }
+
+        .estado {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 15px;
+            background: #eaf1fa;
+            color: #24588e;
+            font-size: 12px;
+        }
+
+        .pie {
+            color: #71839b;
+            font-size: 13px;
+            padding: 12px 5px;
+        }
+
+        .accion-editar {
+            background: #eaf1fa;
+            color: #1457a0;
+            border: 1px solid #cbd7e5;
+            border-radius: 7px;
+            padding: 7px 11px;
+            cursor: pointer;
+        }
+
+        .accion-editar:hover { background: #dcecff; }
+
+        .mensaje {
+            display: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .mensaje.exito {
+            display: block;
+            background: #e2f5e8;
+            color: #236b3b;
+        }
+
+        .mensaje.error {
+            display: block;
+            background: #fde8e8;
+            color: #a12626;
+        }
+
+        /* Ventana para editar el valor liquidado */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(12,31,56,.55);
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.visible { display: flex; }
+
+        .modal-contenido {
+            background: white;
+            width: 100%;
+            max-width: 470px;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.2);
+        }
+
+        .modal-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-cabecera h2 {
+            color: #174b87;
+            font-size: 21px;
+            margin: 0;
+        }
+
+        .cerrar {
+            border: none;
+            background: none;
+            font-size: 25px;
+            color: #71839b;
+            cursor: pointer;
+        }
+
+        .campo { margin-bottom: 17px; }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd7e5;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .ayuda {
+            color: #71839b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .modal-botones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .btn-cancelar {
+            background: white;
+            border: 1px solid #cbd7e5;
+            color: #344966;
+            padding: 11px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-guardar {
+            background: #1768c4;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-guardar:disabled { opacity: .6; cursor: wait; }
+
+        @media(max-width: 1150px) {
+            .estadisticas { grid-template-columns: repeat(3, 1fr); }
+            .filtros { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media(max-width: 700px) {
+            .contenedor { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .barra-superior { flex-wrap: wrap; }
+            .buscador { width: 100%; }
+            main { padding: 18px; }
+            .estadisticas { grid-template-columns: repeat(2, 1fr); }
+            .encabezado {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <aside class="sidebar">
+        <div class="logo">
+            ♥ INTEK
+            <span>SALUD | SIGI</span>
+        </div>
+
+        <nav class="menu">
+            <a href="/">Panel principal</a>
+            <a href="/casos" class="activo">Casos</a>
+            <a href="/incapacidades">Incapacidades</a>
+            <a href="/licencias">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos">Documentos</a>
+            <a href="/seguimiento">Seguimiento</a>
+            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/pagos">Pagos</a>
+            <a href="/conciliaciones">Conciliaciones</a>
+            <a href="/alertas">Alertas</a>
+            <a href="/reportes">Reportes</a>
+        </nav>
+    </aside>
+
+    <div class="contenido">
+
+        <header class="barra-superior">
+            <input type="search" class="buscador"
+                   placeholder="Buscar en INTEK Salud...">
+
+            <div class="usuario">
+                María Rodríguez
+                <span>Administradora</span>
+            </div>
+        </header>
+
+        <main>
+
+            <section class="encabezado">
+                <div>
+                    <h1>Casos</h1>
+                    <p>Administra todos los casos registrados en el sistema.</p>
+                </div>
+
+                <a href="/incapacidades/registro" class="boton">
+                    + Registrar caso
+                </a>
+            </section>
+
+            <div id="mensaje" class="mensaje"></div>
+
+            <section class="estadisticas">
+
+                <article class="estadistica">
+                    <p>Total casos</p>
+                    <h2 th:text="${totalCasos}">0</h2>
+                </article>
+
+                <article class="estadistica">
+                    <p>Radicados</p>
+                    <h2 th:text="${radicados}">0</h2>
+                </article>
+
+                <article class="estadistica">
+                    <p>En revisión</p>
+                    <h2 th:text="${enRevision}">0</h2>
+                </article>
+
+                <article class="estadistica">
+                    <p>Aprobados</p>
+                    <h2 th:text="${aprobados}">0</h2>
+                </article>
+
+                <article class="estadistica">
+                    <p>Rechazados</p>
+                    <h2 th:text="${rechazados}">0</h2>
+                </article>
+
+                <article class="estadistica">
+                    <p>Pendientes</p>
+                    <h2 th:text="${pendientes}">0</h2>
+                </article>
+
+            </section>
+
+            <section class="panel">
+
+                <form class="filtros" method="get" action="/casos">
+
+                    <input type="text" name="consecutivo"
+                           placeholder="N.º Caso"
+                           th:value="${param.consecutivo}">
+
+                    <input type="text" name="colaborador"
+                           placeholder="Colaborador o documento"
+                           th:value="${param.colaborador}">
+
+                    <input type="text" name="tipo"
+                           placeholder="Tipo de novedad"
+                           th:value="${param.tipo}">
+
+                    <select name="estado">
+                        <option value="">Todos los estados</option>
+                        <option value="RADICADO">Radicado</option>
+                        <option value="EN REVISION">En revisión</option>
+                        <option value="APROBADO">Aprobado</option>
+                        <option value="RECHAZADO">Rechazado</option>
+                        <option value="PENDIENTE">Pendiente</option>
+                    </select>
+
+                    <input type="date" name="fechaInicio"
+                           th:value="${param.fechaInicio}">
+
+                    <input type="date" name="fechaFin"
+                           th:value="${param.fechaFin}">
+
+                    <button type="reset" class="boton-secundario"
+                            onclick="window.location.href='/casos'">
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="boton-buscar">
+                        Buscar
+                    </button>
+
+                </form>
+
+            </section>
+
+            <section class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Número de caso</th>
+                        <th>Tipo de novedad</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Días</th>
+                        <th>Estado</th>
+                        <th>Valor liquidado</th>
+                        <th>Saldo</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="caso : ${casos}">
+
+                        <td th:text="${caso.consecutivo}">-</td>
+                        <td th:text="${caso.codigoTipoNovedad}">-</td>
+                        <td th:text="${caso.fechaInicio}">-</td>
+                        <td th:text="${caso.fechaFin}">-</td>
+                        <td th:text="${caso.dias}">-</td>
+
+                        <td>
+                            <span class="estado"
+                                  th:text="${caso.estado}">-</span>
+                        </td>
+
+                        <td th:text="${caso.valorLiquidado != null
+                            ? #numbers.formatDecimal(caso.valorLiquidado, 0, 'COMMA', 0, 'POINT')
+                            : 'Sin liquidar'}">Sin liquidar</td>
+
+                        <td th:text="${caso.saldo != null
+                            ? #numbers.formatDecimal(caso.saldo, 0, 'COMMA', 0, 'POINT')
+                            : 'Sin calcular'}">Sin calcular</td>
+
+                        <td>
+                            <button type="button"
+                                    class="accion-editar"
+                                    th:attr="data-id=${caso.idCaso}"
+                                    onclick="abrirEdicion(this.dataset.id)">
+                                Editar valor
+                            </button>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(casos)}">
+                        <td colspan="9" class="vacio">
+                            No hay casos registrados.
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </section>
+
+            <div class="pie">
+                Mostrando <span th:text="${totalCasos}">0</span>
+                registros.
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- MODAL PARA EDITAR VALOR LIQUIDADO -->
+
+<div class="modal" id="modalValor">
+
+    <div class="modal-contenido">
+
+        <div class="modal-cabecera">
+            <h2>Actualizar valor liquidado</h2>
+            <button type="button" class="cerrar"
+                    onclick="cerrarModal()">×</button>
+        </div>
+
+        <form id="formValor">
+
+            <input type="hidden" id="idCaso">
+
+            <div class="campo">
+                <label>Número de caso</label>
+                <input type="text" id="consecutivo" readonly>
+            </div>
+
+            <div class="campo">
+                <label for="valorLiquidado">Valor liquidado (COP) *</label>
+                <input type="number" id="valorLiquidado"
+                       min="0" step="0.01" required>
+                <p class="ayuda">
+                    Ingresa el valor sin puntos ni comas.
+                    Ejemplo: 3500000.
+                </p>
+            </div>
+
+            <div class="modal-botones">
+                <button type="button" class="btn-cancelar"
+                        onclick="cerrarModal()">Cancelar</button>
+
+                <button type="submit" class="btn-guardar" id="btnGuardar">
+                    Guardar cambios
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_CASOS = "/api/casos";
+
+    function mostrarMensaje(texto, tipo) {
+        const mensaje = document.getElementById("mensaje");
+        mensaje.textContent = texto;
+        mensaje.className = "mensaje " + tipo;
+
+        window.clearTimeout(mostrarMensaje.temporizador);
+
+        mostrarMensaje.temporizador = window.setTimeout(() => {
+            mensaje.className = "mensaje";
+        }, 5000);
+    }
+
+    async function peticion(url, opciones = {}) {
+        const respuesta = await fetch(url, {
+            ...opciones,
+            headers: {
+                ...(opciones.body
+                    ? {"Content-Type": "application/json"}
+                    : {}),
+                ...opciones.headers
+            }
+        });
+
+        if (!respuesta.ok) {
+            let detalle = "No se pudo completar la operación.";
+
+            try {
+                const texto = await respuesta.text();
+
+                if (texto) {
+                    try {
+                        const json = JSON.parse(texto);
+                        detalle = json.mensaje || json.message || texto;
+                    } catch {
+                        detalle = texto;
+                    }
+                }
+            } catch {}
+
+            throw new Error(detalle);
+        }
+
+        if (respuesta.status === 204) return null;
+
+        const texto = await respuesta.text();
+        return texto ? JSON.parse(texto) : null;
+    }
+
+    async function abrirEdicion(id) {
+        try {
+            const caso = await peticion(`${API_CASOS}/${id}`);
+
+            document.getElementById("idCaso").value = caso.idCaso;
+            document.getElementById("consecutivo").value =
+                caso.consecutivo || `Caso ${caso.idCaso}`;
+
+            document.getElementById("valorLiquidado").value =
+                caso.valorLiquidado ?? "";
+
+            document.getElementById("modalValor")
+                .classList.add("visible");
+
+        } catch (error) {
+            mostrarMensaje(
+                "No se pudo consultar el caso: " + error.message,
+                "error"
+            );
+        }
+    }
+
+    function cerrarModal() {
+        document.getElementById("modalValor")
+            .classList.remove("visible");
+    }
+
+    document.getElementById("formValor")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const id = document.getElementById("idCaso").value;
+            const valor = document.getElementById("valorLiquidado").value;
+            const boton = document.getElementById("btnGuardar");
+
+            if (!id || valor === "" || Number(valor) < 0) {
+                mostrarMensaje(
+                    "Ingresa un valor liquidado válido.",
+                    "error"
+                );
+                return;
+            }
+
+            boton.disabled = true;
+            boton.textContent = "Guardando...";
+
+            try {
+                // Consultar nuevamente el caso completo para conservar
+                // todos sus datos y modificar únicamente los valores
+                // financieros que corresponden.
+
+                const caso = await peticion(`${API_CASOS}/${id}`);
+
+                caso.valorLiquidado = Number(valor);
+
+                // No se modifica el saldo almacenado aquí.
+                // Pagos calculará el saldo usando los pagos asociados.
+
+                await peticion(`${API_CASOS}/${id}`, {
+                    method: "PUT",
+                    body: JSON.stringify(caso)
+                });
+
+                cerrarModal();
+
+                mostrarMensaje(
+                    "Valor liquidado actualizado correctamente.",
+                    "exito"
+                );
+
+                // Recargar el listado para mostrar el valor guardado.
+                window.location.reload();
+
+            } catch (error) {
+                mostrarMensaje(
+                    "No se pudo actualizar el valor: " + error.message,
+                    "error"
+                );
+
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Guardar cambios";
+            }
+        });
+
+    document.getElementById("modalValor")
+        .addEventListener("click", function(event) {
+            if (event.target.id === "modalValor") {
+                cerrarModal();
+            }
+        });
+</script>
+
+</body>
+</html>

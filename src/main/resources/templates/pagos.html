@@ -1,17 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pagos | SIGI</title>
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#eaf1fa,#f5f8fd); color: #172b4d; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#eaf1fa,#f5f8fd);
+            color: #172b4d;
+        }
 
         .contenedor { display: flex; min-height: 100vh; }
 
-        /* SIDEBAR */
-        .sidebar { width: 235px; background: #f4f8fd; border-right: 1px solid #dce5f0; padding: 20px 12px; flex-shrink: 0; }
+        .sidebar {
+            width: 235px;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
+            flex-shrink: 0;
+        }
+
         .logo {
             font-size: 25px;
             font-weight: bold;
@@ -25,6 +38,7 @@
             color: #71839b;
             font-weight: normal;
         }
+
         .menu a {
             display: block;
             padding: 13px 12px;
@@ -35,243 +49,1104 @@
             font-size: 15px;
         }
 
-        .menu a:hover,
-        .menu a.activo {
+        .menu a:hover, .menu a.activo {
             background: #dcecff;
             color: #1457a0;
         }
 
-        .menu hr { border: none; border-top: 1px solid #dce5f0; margin: 10px 0; }
-        /* CONTENIDO */
+        .menu hr {
+            border: none;
+            border-top: 1px solid #dce5f0;
+            margin: 10px 0;
+        }
+
         .contenido { flex: 1; min-width: 0; }
 
-        /* BARRA SUPERIOR */
-        .barra-superior { height: 75px; background: #f7faff; border-bottom: 1px solid #dce5f0; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; gap: 20px; }
-        .buscador { width: 55%; padding: 12px 18px; border: 1px solid #c9d7e8; border-radius: 25px; font-size: 14px; background: #e9f0f9; }
-        .derecha { display: flex; align-items: center; gap: 22px; }
-        .notif { position: relative; font-size: 20px; color: #3b5675; }
-        .notif .badge { position: absolute; top: -8px; right: -10px; background: #e53935; color: white; font-size: 10px; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .usuario { display: flex; align-items: center; gap: 10px; padding-left: 20px; border-left: 1px solid #dce5f0; font-size: 14px; font-weight: bold; }
-        .avatar { width: 36px; height: 36px; border-radius: 50%; background: #174b87; color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-        .usuario span { display: block; color: #71839b; font-size: 12px; font-weight: normal; }
+        .barra-superior {
+            min-height: 75px;
+            background: #f7faff;
+            border-bottom: 1px solid #dce5f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            gap: 20px;
+        }
 
-        /* MAIN */
+        .buscador {
+            width: 55%;
+            padding: 12px 18px;
+            border: 1px solid #c9d7e8;
+            border-radius: 25px;
+            font-size: 14px;
+            background: #e9f0f9;
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #174b87;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .usuario span {
+            display: block;
+            color: #71839b;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
         main { padding: 30px; }
-        .encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 18px; }
-        .encabezado h1 { font-size: 28px; color: #0f2a4d; margin-bottom: 4px; }
-        .encabezado p { color: #344966; }
-        .btn-agregar { background: #1560b8; color: white; padding: 13px 22px; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
-        .btn-agregar:hover { background: #10508f; }
 
-        /* RESUMEN */
-        .resumen { display: flex; align-items: stretch; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
-        .resumen .item { background: #f7faff; border: 1px solid #dce5f0; border-radius: 12px; padding: 16px 18px; box-shadow: 0 3px 8px rgba(30,60,100,.05); min-width: 300px; }
-        .resumen .item span { display: block; font-size: 17px; color: #172b4d; }
-        .resumen .item strong { font-size: 36px; color: #0f2a4d; }
-        .resumen .item small { font-size: 18px; margin-left: 6px; }
-        .resumen .sube { color: #2e9e4f; }
-        .resumen .baja { color: #d62d2d; }
-        .resumen .conciliacion { margin-left: auto; align-self: center; background: #f7faff; border: 1px solid #dce5f0; border-radius: 12px; padding: 24px 20px; box-shadow: 0 3px 8px rgba(30,60,100,.05); }
-        .btn-conciliar { background: white; color: #174b87; border: 1px solid #174b87; padding: 10px 14px; border-radius: 7px; font-size: 15px; cursor: pointer; }
-        .btn-conciliar:hover { background: #dcecff; }
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
 
-        /* FILTROS */
-        .tarjeta { background: white; border: 1px solid #dce5f0; border-radius: 14px; padding: 14px; box-shadow: 0 3px 8px rgba(30,60,100,.05); }
+        .encabezado h1 {
+            font-size: 28px;
+            color: #0f2a4d;
+            margin-bottom: 5px;
+        }
+
+        .encabezado p { color: #526780; }
+
+        button { cursor: pointer; }
+
+        .btn-agregar, .btn-buscar {
+            background: #1560b8;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .btn-agregar:hover, .btn-buscar:hover {
+            background: #10508f;
+        }
+
+        .resumen {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .resumen .item, .conciliacion {
+            background: #f7faff;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .resumen .item span {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .resumen .item strong {
+            font-size: 27px;
+            color: #0f2a4d;
+            overflow-wrap: anywhere;
+        }
+
+        .resumen .item small {
+            display: block;
+            color: #71839b;
+            margin-top: 6px;
+        }
+
+        .tarjeta {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
         .tarjeta-filtros { margin-bottom: 18px; }
-        .filtros { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-        .filtros select, .filtros input { padding: 11px 12px; border: 1px solid #c9d7e8; border-radius: 8px; font-size: 15px; background: #f7faff; }
-        .filtros .buscar-caso { width: 270px; }
-        .filtros .buscar-texto { flex: 1; min-width: 180px; border-radius: 20px; }
-        .btn-limpiar { background: white; color: #37516d; border: 1px solid #c9d7e8; padding: 11px 18px; border-radius: 7px; cursor: pointer; font-size: 15px; }
-        .btn-buscar { background: #1560b8; color: white; border: none; padding: 11px 20px; border-radius: 7px; font-weight: bold; cursor: pointer; font-size: 15px; }
 
-        /* TABLA */
+        .filtros {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filtros input, .filtros select {
+            padding: 11px 12px;
+            border: 1px solid #c9d7e8;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #f7faff;
+        }
+
+        .filtros input { flex: 1; min-width: 200px; }
+        .filtros select { min-width: 180px; }
+
+        .btn-limpiar {
+            background: white;
+            color: #37516d;
+            border: 1px solid #c9d7e8;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
         .tabla-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 950px; }
-        th { text-align: left; font-size: 15px; padding: 14px 8px; background: #f4f8fd; }
-        td { padding: 13px 8px; font-size: 15px; border-bottom: 1px solid #e5edf6; }
-        tr:last-child td { border-bottom: none; }
 
-        .estado { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 14px; }
-        .estado.pagado { background: #bfe8c9; color: #1f6b38; }
-        .estado.conciliado { background: #bcd8f5; color: #1a4d85; }
-        .estado.diferencias { background: #fbe3a0; color: #7a5a00; }
-        .estado.pendiente { background: #fbe3a0; color: #7a5a00; }
-        .estado.rechazado { background: #f6b9b9; color: #8c1d1d; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
 
-        .acciones { display: flex; gap: 14px; }
-        .acciones button { border: none; background: none; color: #3b5675; cursor: pointer; font-size: 17px; }
+        th {
+            text-align: left;
+            font-size: 13px;
+            padding: 14px 9px;
+            background: #f4f8fd;
+            color: #344966;
+        }
+
+        td {
+            padding: 14px 9px;
+            font-size: 13px;
+            border-bottom: 1px solid #e5edf6;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .estado.identificado {
+            background: #bfe8c9;
+            color: #1f6b38;
+        }
+
+        .estado.no-identificado {
+            background: #fbe3a0;
+            color: #7a5a00;
+        }
+
+        .acciones { display: flex; gap: 10px; }
+
+        .acciones button {
+            border: none;
+            background: none;
+            color: #3b5675;
+            font-size: 17px;
+        }
+
         .acciones button:hover { color: #1560b8; }
 
-        /* PAGINACIÓN */
-        .paginacion { display: flex; justify-content: space-between; align-items: center; background: white; border: 1px solid #dce5f0; border-radius: 12px; padding: 14px 20px; margin-top: 18px; font-size: 15px; flex-wrap: wrap; gap: 10px; }
-        .paginas { display: flex; align-items: center; gap: 8px; }
-        .paginas a { text-decoration: none; color: #344966; padding: 6px 12px; border: 1px solid #dce5f0; border-radius: 6px; background: white; }
-        .paginas a.activo { background: #1a66d6; color: white; border-color: #1a66d6; }
-        .paginas a:hover:not(.activo) { background: #dcecff; }
+        .mensaje {
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
 
-        @media (max-width: 700px) {
+        .mensaje.error {
+            display: block;
+            background: #fde8e8;
+            color: #a12626;
+        }
+
+        .mensaje.exito {
+            display: block;
+            background: #e2f5e8;
+            color: #236b3b;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 35px;
+            color: #71839b;
+        }
+
+        /* FORMULARIO EMERGENTE */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(12,31,56,.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.visible { display: flex; }
+
+        .modal-contenido {
+            background: white;
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 10px 35px rgba(0,0,0,.2);
+        }
+
+        .modal-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-cabecera h2 {
+            color: #174b87;
+            font-size: 22px;
+        }
+
+        .cerrar {
+            border: none;
+            background: none;
+            font-size: 25px;
+            color: #71839b;
+        }
+
+        .campo { margin-bottom: 15px; }
+
+        .campo label {
+            display: block;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 7px;
+            color: #344966;
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #c9d7e8;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .campo input:focus, .campo select:focus {
+            outline: 2px solid #bcd8f5;
+            border-color: #1560b8;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .check input { width: auto; }
+
+        .modal-botones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-cancelar {
+            background: white;
+            border: 1px solid #c9d7e8;
+            padding: 11px 18px;
+            border-radius: 8px;
+            color: #344966;
+        }
+
+        .btn-guardar {
+            background: #1560b8;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nota {
+            color: #71839b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 800px) {
             .contenedor { flex-direction: column; }
             .sidebar { width: 100%; }
             .menu { display: flex; flex-wrap: wrap; }
-            .barra-superior { height: auto; padding: 15px; flex-wrap: wrap; }
+            .barra-superior { flex-wrap: wrap; }
             .buscador { width: 100%; }
             main { padding: 18px; }
             .encabezado { flex-direction: column; }
-            .resumen .item { min-width: 0; width: 100%; }
-            .resumen .conciliacion { margin-left: 0; width: 100%; }
-            .filtros .buscar-caso { width: 100%; }
         }
     </style>
 </head>
+
 <body>
 <div class="contenedor">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
         </div>
+
         <nav class="menu">
-            <a href="/"><span class="ico"></span> Panel principal</a>
-            <a href="/casos"><span class="ico"></span> Casos</a>
-            <a href="/incapacidades"><span class="ico"></span> Incapacidades</a>
-            <a href="/licencias"><span class="ico"></span> Licencias</a>
-            <a href="/colaboradores"><span class="ico"></span> Colaboradores</a>
-            <a href="/documentos"><span class="ico"></span> Documentos</a>
-            <a href="/seguimiento"><span class="ico"></span> Seguimiento</a>
-            <a href="/gestion-cobros"><span class="ico"></span> Gestión de cobros</a>
-            <a href="/pagos" class="activo"><span class="ico"></span> Pagos</a>
-            <a href="conciliaciones"><span class="ico"></span> Conciliaciones</a>
-            <a href="alertas"><span class="ico"></span> Alertas</a>
-            <a href="reportes"><span class="ico"></span> Reportes</a>
+            <a href="/">Panel principal</a>
+            <a href="/casos">Casos</a>
+            <a href="/incapacidades">Incapacidades</a>
+            <a href="/licencias">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos">Documentos</a>
+            <a href="/seguimiento">Seguimiento</a>
+            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/pagos" class="activo">Pagos</a>
+            <a href="/conciliaciones">Conciliaciones</a>
+            <a href="/alertas">Alertas</a>
+            <a href="/reportes">Reportes</a>
             <hr>
-            <a href="administracion"><span class="ico">≡</span> Administración</a>
-            <a href="configuracion"><span class="ico">⚙</span> Configuración</a>
+            <a href="/administracion">Administración</a>
+            <a href="/configuracion">Configuración</a>
         </nav>
     </aside>
 
     <div class="contenido">
 
-        <!-- BARRA SUPERIOR -->
         <header class="barra-superior">
-            <input type="search" class="buscador" placeholder="Buscar en INTEK Salud...">
-            <div class="derecha">
-                <div class="notif">✉<span class="badge">1</span></div>
-                <div class="notif">🔔<span class="badge">3</span></div>
-                <div class="usuario">
-                    <div class="avatar">MR</div>
-                    <div>María Rodríguez<span>Administradora</span></div>
-                    <span>⌄</span>
+            <input type="search" class="buscador"
+                   placeholder="Buscar en INTEK Salud...">
+
+            <div class="usuario">
+                <div class="avatar">MR</div>
+                <div>
+                    María Rodríguez
+                    <span>Administradora</span>
                 </div>
             </div>
         </header>
 
         <main>
+
             <header class="encabezado">
                 <div>
                     <h1>Pagos</h1>
-                    <p>Lleva el control de los pagos recibidos y pendientes.</p>
+                    <p>Control de los pagos recibidos y su identificación.</p>
                 </div>
-                <button class="btn-agregar">Registrar pago manual ＋</button>
+
+                <button class="btn-agregar" onclick="abrirNuevo()">
+                    Registrar pago manual ＋
+                </button>
             </header>
 
-            <!-- RESUMEN -->
-            <div class="resumen">
-                <div class="item"><span>Total Pagado</span><strong>$1.875.450.000</strong><small class="sube">↗ 20</small></div>
-                <div class="item"><span>Pendiente por Pagar</span><strong>$210.980.000</strong><small class="baja">↘ 15</small></div>
-                <div class="conciliacion">
-                    <button class="btn-conciliar">Conciliación automática</button>
+            <div id="mensaje" class="mensaje"></div>
+
+            <section class="resumen">
+
+                <div class="item">
+                    <span>Total recibido</span>
+                    <strong id="totalPagado">$0</strong>
+                    <small id="cantidadPagos">0 pagos registrados</small>
                 </div>
-            </div>
 
-            <!-- FILTROS -->
-            <div class="tarjeta tarjeta-filtros">
-                <form class="filtros">
-                    <input type="text" class="buscar-caso" placeholder="Buscar por caso o entidad...">
-                    <select>
-                        <option>Entidad</option>
-                        <option>EPS Sura</option>
-                        <option>Colfondos</option>
-                        <option>Compensar</option>
-                        <option>Sanitas</option>
+                <div class="item">
+                    <span>Saldo pendiente de casos</span>
+                    <strong id="totalPendiente">$0</strong>
+                    <small>Valor liquidado menos pagos recibidos por caso</small>
+                </div>
+
+                <div class="item">
+                    <span>Pagos identificados</span>
+                    <strong id="totalIdentificados">0</strong>
+                    <small id="totalNoIdentificados">0 sin identificar</small>
+                </div>
+
+            </section>
+
+            <section class="tarjeta tarjeta-filtros">
+                <form class="filtros" id="formFiltros">
+
+                    <input type="search" id="buscar"
+                           placeholder="Buscar por caso o colaborador...">
+
+                    <select id="filtroIdentificado">
+                        <option value="">Todos los pagos</option>
+                        <option value="true">Identificados</option>
+                        <option value="false">No identificados</option>
                     </select>
-                    <select>
-                        <option>Estado de pago</option>
-                        <option>Pagado</option>
-                        <option>Conciliado</option>
-                        <option>Con diferencias</option>
-                        <option>Pendiente</option>
-                        <option>Rechazado</option>
-                    </select>
-                    <input type="search" class="buscar-texto" placeholder="🔍">
-                    <button type="reset" class="btn-limpiar">Limpiar</button>
-                    <button type="submit" class="btn-buscar">Buscar</button>
+
+                    <button type="reset" class="btn-limpiar">
+                        Limpiar
+                    </button>
+
+                    <button type="submit" class="btn-buscar">
+                        Buscar
+                    </button>
+
                 </form>
-            </div>
+            </section>
 
-            <!-- TABLA -->
-            <div class="tarjeta tabla-wrap">
+            <section class="tarjeta tabla-wrap">
                 <table>
                     <thead>
                     <tr>
                         <th>Número de pago</th>
                         <th>Caso asociado</th>
-                        <th>Entidad pagadora</th>
-                        <th>Valor esperado</th>
+                        <th>Colaborador</th>
                         <th>Valor recibido</th>
                         <th>Fecha de pago</th>
-                        <th>Estado</th>
+                        <th>Días pagados</th>
+                        <th>Identificación</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
-                    <tbody>
+
+                    <tbody id="tablaPagos">
                     <tr>
-                        <td>P-0089</td><td>CASO-2026-0145</td><td>EPS Sura</td><td>$3.500.000</td><td>$3.500.000</td><td>25/10/2026</td>
-                        <td><span class="estado pagado">Pagado</span></td>
-                        <td class="acciones"><button title="Ver">👁</button><button title="Editar">✎</button><button title="Más">⋯</button></td>
-                    </tr>
-                    <tr>
-                        <td>P-0091</td><td>CASO-2026-0148</td><td>Colfondos</td><td>$3.500.000</td><td>$3.200.000</td><td>25/10/2026</td>
-                        <td><span class="estado conciliado">Conciliado</span></td>
-                        <td class="acciones"><button title="Ver">👁</button><button title="Editar">✎</button><button title="Más">⋯</button></td>
-                    </tr>
-                    <tr>
-                        <td>P-0092</td><td>CASO-2026-0141</td><td>Colfondos</td><td>$3.500.000</td><td>$3.200.000</td><td>25/10/2026</td>
-                        <td><span class="estado diferencias">Con diferencias</span></td>
-                        <td class="acciones"><button title="Ver">👁</button><button title="Editar">✎</button><button title="Más">⋯</button></td>
-                    </tr>
-                    <tr>
-                        <td>P-0094</td><td>CASO-2026-0147</td><td>EPS Sura</td><td>$3.500.000</td><td>$3.200.000</td><td>25/10/2026</td>
-                        <td><span class="estado pendiente">Pendiente</span></td>
-                        <td class="acciones"><button title="Ver">👁</button><button title="Editar">✎</button><button title="Más">⋯</button></td>
-                    </tr>
-                    <tr>
-                        <td>P-0099</td><td>CASO-2026-0148</td><td>EPS Sura</td><td>$3.500.000</td><td>$3.200.000</td><td>25/10/2026</td>
-                        <td><span class="estado rechazado">Rechazado</span></td>
-                        <td class="acciones"><button title="Ver">👁</button><button title="Editar">✎</button><button title="Más">⋯</button></td>
+                        <td colspan="8" class="vacio">
+                            Cargando pagos...
+                        </td>
                     </tr>
                     </tbody>
                 </table>
-            </div>
+            </section>
 
-            <!-- PAGINACIÓN -->
-            <div class="paginacion">
-                <span>Mostrando 1 - 10 de 154 registros</span>
-                <div class="paginas">
-                    <a href="#">‹</a>
-                    <a href="#" class="activo">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <span>...</span>
-                    <a href="#">16</a>
-                    <a href="#">›</a>
-                </div>
-            </div>
         </main>
-
     </div>
 </div>
+
+<!-- MODAL DE PAGOS -->
+
+<div class="modal" id="modalPago">
+    <div class="modal-contenido">
+
+        <div class="modal-cabecera">
+            <h2 id="tituloModal">Registrar pago</h2>
+            <button class="cerrar" onclick="cerrarModal()">×</button>
+        </div>
+
+        <form id="formPago">
+
+            <input type="hidden" id="idPago">
+
+            <div class="campo">
+                <label for="idCaso">Caso asociado *</label>
+                <select id="idCaso" required>
+                    <option value="">Selecciona un caso</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="fechaPago">Fecha de pago *</label>
+                <input type="date" id="fechaPago" required>
+            </div>
+
+            <div class="campo">
+                <label for="diasPagados">Días pagados *</label>
+                <input type="number" id="diasPagados" min="1" required>
+            </div>
+
+            <div class="campo">
+                <label for="valor">Valor recibido (COP) *</label>
+                <input type="number" id="valor" min="0.01"
+                       step="0.01" required>
+                <p class="nota">Escribe el valor sin puntos ni comas. Ejemplo: 320000.</p>
+            </div>
+
+            <div class="campo">
+                <label for="soporte">Soporte o referencia</label>
+                <input type="text" id="soporte" maxlength="500"
+                       placeholder="Número de comprobante o referencia">
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="identificado">
+                Pago identificado
+            </label>
+
+            <p class="nota">Los campos marcados con * son obligatorios.</p>
+
+            <div class="modal-botones">
+                <button type="button" class="btn-cancelar"
+                        onclick="cerrarModal()">Cancelar</button>
+
+                <button type="submit" class="btn-guardar" id="btnGuardar">
+                    Guardar pago
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    const API_PAGOS = "/api/pagos";
+    const API_CASOS = "/api/casos";
+
+    let pagos = [];
+    let casos = [];
+
+    const formatoMoneda = new Intl.NumberFormat("es-CO", {
+        style: "currency",
+        currency: "COP",
+        maximumFractionDigits: 0
+    });
+
+    function escapar(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caracter]);
+    }
+
+    function moneda(valor) {
+        return formatoMoneda.format(Number(valor) || 0);
+    }
+
+    function fechaBonita(fecha) {
+        if (!fecha) return "—";
+
+        const partes = String(fecha).split("-");
+
+        if (partes.length !== 3) return fecha;
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    async function consultar(url, opciones = {}) {
+        const respuesta = await fetch(url, {
+            ...opciones,
+            headers: {
+                ...(opciones.body
+                    ? {"Content-Type": "application/json"}
+                    : {}),
+                ...opciones.headers
+            }
+        });
+
+        if (!respuesta.ok) {
+            let detalle = "Error al comunicarse con el servidor.";
+
+            try {
+                const texto = await respuesta.text();
+
+                if (texto) {
+                    try {
+                        const json = JSON.parse(texto);
+                        detalle = json.mensaje || json.message || texto;
+                    } catch {
+                        detalle = texto;
+                    }
+                }
+            } catch {}
+
+            throw new Error(detalle);
+        }
+
+        if (respuesta.status === 204) return null;
+
+        const texto = await respuesta.text();
+
+        return texto ? JSON.parse(texto) : null;
+    }
+
+    function mostrarMensaje(texto, tipo = "error") {
+        const elemento = document.getElementById("mensaje");
+
+        elemento.textContent = texto;
+        elemento.className = "mensaje " + tipo;
+
+        window.clearTimeout(mostrarMensaje.temporizador);
+
+        mostrarMensaje.temporizador = window.setTimeout(() => {
+            elemento.className = "mensaje";
+        }, 5000);
+    }
+
+    function obtenerCaso(idCaso) {
+        return casos.find(
+            caso => Number(caso.idCaso) === Number(idCaso)
+        );
+    }
+
+    function nombreColaborador(caso) {
+        return caso?.colaborador?.nombreCompleto || "—";
+    }
+
+    async function cargarDatos() {
+        try {
+            const resultados = await Promise.all([
+                consultar(API_PAGOS),
+                consultar(API_CASOS)
+            ]);
+
+            pagos = Array.isArray(resultados[0]) ? resultados[0] : [];
+            casos = Array.isArray(resultados[1]) ? resultados[1] : [];
+
+            llenarCasos();
+            mostrarPagos();
+            actualizarResumen();
+
+        } catch (error) {
+            document.getElementById("tablaPagos").innerHTML = `
+                <tr>
+                    <td colspan="8" class="vacio">
+                        No fue posible cargar la información.
+                        <br><br>${escapar(error.message)}
+                    </td>
+                </tr>`;
+
+            mostrarMensaje(
+                "No se pudieron cargar los pagos o los casos: " +
+                error.message
+            );
+        }
+    }
+
+    function llenarCasos() {
+        const selector = document.getElementById("idCaso");
+        const seleccionado = selector.value;
+
+        selector.innerHTML =
+            '<option value="">Selecciona un caso</option>';
+
+        casos.forEach(caso => {
+            const opcion = document.createElement("option");
+
+            opcion.value = caso.idCaso;
+
+            const consecutivo = caso.consecutivo ||
+                `Caso #${caso.idCaso}`;
+
+            const colaborador = nombreColaborador(caso);
+
+            opcion.textContent =
+                `${consecutivo} - ${colaborador} - ID ${caso.idCaso}`;
+
+            selector.appendChild(opcion);
+        });
+
+        selector.value = seleccionado;
+    }
+
+    /*
+     * RESUMEN FINANCIERO
+     *
+     * Total recibido:
+     * Suma de todos los pagos registrados.
+     *
+     * Saldo pendiente:
+     * Valor liquidado de cada caso menos los pagos
+     * asociados a ese mismo ID de caso.
+     */
+
+    function actualizarResumen() {
+
+        const totalRecibido = pagos.reduce(
+            (suma, pago) =>
+                suma + Number(pago.valor || 0),
+            0
+        );
+
+        const totalPendiente = casos.reduce((suma, caso) => {
+
+            const valorLiquidado = Number(
+                caso.valorLiquidado || 0
+            );
+
+            const totalPagadoCaso = pagos
+                .filter(pago =>
+                    Number(pago.idCaso) === Number(caso.idCaso)
+                )
+                .reduce(
+                    (total, pago) =>
+                        total + Number(pago.valor || 0),
+                    0
+                );
+
+            const saldoCaso = Math.max(
+                0,
+                valorLiquidado - totalPagadoCaso
+            );
+
+            return suma + saldoCaso;
+
+        }, 0);
+
+        const identificados = pagos.filter(
+            pago => pago.identificado === true
+        ).length;
+
+        const noIdentificados = pagos.length - identificados;
+
+        document.getElementById("totalPagado").textContent =
+            moneda(totalRecibido);
+
+        document.getElementById("totalPendiente").textContent =
+            moneda(totalPendiente);
+
+        document.getElementById("totalIdentificados").textContent =
+            identificados;
+
+        document.getElementById("totalNoIdentificados").textContent =
+            noIdentificados + " sin identificar";
+
+        document.getElementById("cantidadPagos").textContent =
+            pagos.length + (
+                pagos.length === 1
+                    ? " pago registrado"
+                    : " pagos registrados"
+            );
+    }
+
+    function mostrarPagos() {
+        const busqueda = document.getElementById("buscar")
+            .value.trim().toLowerCase();
+
+        const filtro =
+            document.getElementById("filtroIdentificado").value;
+
+        const filtrados = pagos.filter(pago => {
+
+            const caso = obtenerCaso(pago.idCaso);
+
+            const texto = [
+                pago.idPago,
+                pago.idCaso,
+                caso?.consecutivo,
+                nombreColaborador(caso),
+                caso?.colaborador?.documento
+            ].join(" ").toLowerCase();
+
+            const coincideTexto =
+                !busqueda || texto.includes(busqueda);
+
+            const coincideIdentificacion =
+                filtro === "" ||
+                String(Boolean(pago.identificado)) === filtro;
+
+            return coincideTexto && coincideIdentificacion;
+        });
+
+        const tabla = document.getElementById("tablaPagos");
+
+        if (filtrados.length === 0) {
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="8" class="vacio">
+                        No hay pagos que coincidan con la búsqueda.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        tabla.innerHTML = filtrados.map(pago => {
+
+            const caso = obtenerCaso(pago.idCaso);
+
+            const consecutivo = caso?.consecutivo ||
+                `Caso #${pago.idCaso}`;
+
+            const colaborador = nombreColaborador(caso);
+
+            const identificacion = pago.identificado
+                ? '<span class="estado identificado">Identificado</span>'
+                : '<span class="estado no-identificado">Sin identificar</span>';
+
+            return `
+                <tr>
+                    <td>P-${String(pago.idPago).padStart(4, "0")}</td>
+
+                    <td>${escapar(consecutivo)}</td>
+
+                    <td>${escapar(colaborador)}</td>
+
+                    <td>${moneda(pago.valor)}</td>
+
+                    <td>${fechaBonita(pago.fechaPago)}</td>
+
+                    <td>${escapar(pago.diasPagados)}</td>
+
+                    <td>${identificacion}</td>
+
+                    <td>
+                        <div class="acciones">
+                            <button title="Consultar"
+                                onclick="consultarPago(${pago.idPago})">
+                                👁
+                            </button>
+
+                            <button title="Editar"
+                                onclick="editarPago(${pago.idPago})">
+                                ✎
+                            </button>
+
+                            <button title="Eliminar"
+                                onclick="eliminarPago(${pago.idPago})">
+                                🗑
+                            </button>
+                        </div>
+                    </td>
+                </tr>`;
+        }).join("");
+    }
+
+    function abrirNuevo() {
+        document.getElementById("formPago").reset();
+
+        document.getElementById("idPago").value = "";
+
+        document.getElementById("tituloModal").textContent =
+            "Registrar pago";
+
+        document.getElementById("btnGuardar").textContent =
+            "Guardar pago";
+
+        habilitarFormulario(true);
+
+        document.getElementById("modalPago")
+            .classList.add("visible");
+    }
+
+    function habilitarFormulario(habilitado) {
+        document.querySelectorAll(
+            "#formPago input, #formPago select"
+        ).forEach(elemento => {
+            elemento.disabled = !habilitado;
+        });
+
+        document.getElementById("btnGuardar").style.display =
+            habilitado ? "inline-block" : "none";
+    }
+
+    function cerrarModal() {
+        document.getElementById("modalPago")
+            .classList.remove("visible");
+    }
+
+    function cargarPagoEnFormulario(pago) {
+        document.getElementById("idPago").value =
+            pago.idPago;
+
+        document.getElementById("idCaso").value =
+            pago.idCaso;
+
+        document.getElementById("fechaPago").value =
+            pago.fechaPago || "";
+
+        document.getElementById("diasPagados").value =
+            pago.diasPagados ?? "";
+
+        document.getElementById("valor").value =
+            pago.valor ?? "";
+
+        document.getElementById("soporte").value =
+            pago.soporte || "";
+
+        document.getElementById("identificado").checked =
+            Boolean(pago.identificado);
+    }
+
+    function editarPago(id) {
+        const pago = pagos.find(
+            p => Number(p.idPago) === Number(id)
+        );
+
+        if (!pago) return;
+
+        document.getElementById("formPago").reset();
+
+        cargarPagoEnFormulario(pago);
+
+        document.getElementById("tituloModal").textContent =
+            "Editar pago";
+
+        document.getElementById("btnGuardar").textContent =
+            "Guardar cambios";
+
+        habilitarFormulario(true);
+
+        document.getElementById("modalPago")
+            .classList.add("visible");
+    }
+
+    function consultarPago(id) {
+        const pago = pagos.find(
+            p => Number(p.idPago) === Number(id)
+        );
+
+        if (!pago) return;
+
+        document.getElementById("formPago").reset();
+
+        cargarPagoEnFormulario(pago);
+
+        document.getElementById("tituloModal").textContent =
+            "Consultar pago";
+
+        habilitarFormulario(false);
+
+        document.getElementById("modalPago")
+            .classList.add("visible");
+    }
+
+    async function eliminarPago(id) {
+        const confirmar = confirm(
+            "¿Estás segura de que deseas eliminar este pago?"
+        );
+
+        if (!confirmar) return;
+
+        try {
+            await consultar(`${API_PAGOS}/${id}`, {
+                method: "DELETE"
+            });
+
+            mostrarMensaje(
+                "Pago eliminado correctamente.",
+                "exito"
+            );
+
+            await cargarDatos();
+
+        } catch (error) {
+            mostrarMensaje(
+                "No se pudo eliminar el pago: " + error.message
+            );
+        }
+    }
+
+    document.getElementById("formPago")
+        .addEventListener("submit", async e => {
+
+            e.preventDefault();
+
+            const id = document.getElementById("idPago").value;
+
+            const pago = {
+                idCaso: Number(
+                    document.getElementById("idCaso").value
+                ),
+
+                fechaPago:
+                document.getElementById("fechaPago").value,
+
+                diasPagados: Number(
+                    document.getElementById("diasPagados").value
+                ),
+
+                valor: Number(
+                    document.getElementById("valor").value
+                ),
+
+                soporte:
+                    document.getElementById("soporte").value.trim(),
+
+                identificado:
+                document.getElementById("identificado").checked
+            };
+
+            if (
+                !pago.idCaso ||
+                !pago.fechaPago ||
+                pago.diasPagados <= 0 ||
+                pago.valor <= 0
+            ) {
+                mostrarMensaje(
+                    "Verifica los campos obligatorios."
+                );
+                return;
+            }
+
+            const boton = document.getElementById("btnGuardar");
+
+            boton.disabled = true;
+            boton.textContent = "Guardando...";
+
+            try {
+                await consultar(
+                    id ? `${API_PAGOS}/${id}` : API_PAGOS,
+                    {
+                        method: id ? "PUT" : "POST",
+                        body: JSON.stringify(pago)
+                    }
+                );
+
+                cerrarModal();
+
+                mostrarMensaje(
+                    id
+                        ? "Pago actualizado correctamente."
+                        : "Pago registrado correctamente.",
+                    "exito"
+                );
+
+                await cargarDatos();
+
+            } catch (error) {
+                mostrarMensaje(
+                    "No se pudo guardar el pago: " + error.message
+                );
+
+            } finally {
+                boton.disabled = false;
+
+                boton.textContent =
+                    id ? "Guardar cambios" : "Guardar pago";
+            }
+        });
+
+    document.getElementById("formFiltros")
+        .addEventListener("submit", e => {
+            e.preventDefault();
+            mostrarPagos();
+        });
+
+    document.getElementById("formFiltros")
+        .addEventListener("reset", () => {
+            setTimeout(mostrarPagos, 0);
+        });
+
+    document.getElementById("modalPago")
+        .addEventListener("click", e => {
+            if (e.target.id === "modalPago") {
+                cerrarModal();
+            }
+        });
+
+    // Cargar información al abrir la página.
+    cargarDatos();
+</script>
+
 </body>
 </html>

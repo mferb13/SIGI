@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casos | INTEK Salud</title>
+    <title>Gestión de cobros | INTEK Salud</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -16,7 +18,10 @@
             color: #172b4d;
         }
 
-        .contenedor { display: flex; min-height: 100vh; }
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
 
         .sidebar {
             width: 235px;
@@ -50,12 +55,16 @@
             font-size: 15px;
         }
 
-        .menu a:hover, .menu a.activo {
+        .menu a:hover,
+        .menu a.activo {
             background: #dcecff;
             color: #1457a0;
         }
 
-        .contenido { flex: 1; min-width: 0; }
+        .contenido {
+            flex: 1;
+            min-width: 0;
+        }
 
         .barra-superior {
             min-height: 75px;
@@ -77,7 +86,10 @@
             background: #e9f0f9;
         }
 
-        .usuario { font-size: 14px; font-weight: bold; }
+        .usuario {
+            font-size: 14px;
+            font-weight: bold;
+        }
 
         .usuario span {
             display: block;
@@ -86,51 +98,63 @@
             font-weight: normal;
         }
 
-        main { padding: 30px; }
+        main {
+            padding: 30px;
+        }
 
         .encabezado {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             gap: 15px;
         }
 
-        .encabezado h1 { margin: 0 0 7px; font-size: 27px; }
-        .encabezado p { margin: 0; color: #71839b; }
+        .encabezado h1 {
+            margin: 0 0 7px;
+            font-size: 27px;
+        }
 
-        .boton, .boton-limpiar {
-            display: inline-block;
+        .encabezado p {
+            margin: 0;
+            color: #71839b;
+        }
+
+        .boton {
+            background: #1768c4;
+            color: white;
             border: none;
             border-radius: 9px;
             padding: 12px 17px;
             font-size: 14px;
             cursor: pointer;
-            text-decoration: none;
-            text-align: center;
         }
 
-        .boton { background: #1768c4; color: white; }
-        .boton:hover { background: #1256a3; }
+        .boton:hover {
+            background: #1256a3;
+        }
 
-        .boton-limpiar {
+        .boton-secundario {
             background: #edf3fa;
             color: #344966;
             border: 1px solid #cbd7e5;
+            border-radius: 9px;
+            padding: 12px 17px;
+            cursor: pointer;
         }
 
         .estadisticas {
             display: grid;
-            grid-template-columns: repeat(6, minmax(120px, 1fr));
+            grid-template-columns: repeat(3, minmax(150px, 1fr));
             gap: 12px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .estadistica {
             background: white;
             border: 1px solid #dce5f0;
             border-radius: 12px;
-            padding: 16px;
+            padding: 18px;
             box-shadow: 0 3px 8px rgba(30,60,100,.05);
         }
 
@@ -140,27 +164,69 @@
             font-size: 13px;
         }
 
-        .estadistica h2 { margin: 0; font-size: 23px; }
-
-        .filtros {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            background: white;
-            padding: 15px;
-            border: 1px solid #dce5f0;
-            border-radius: 12px;
-            margin-bottom: 18px;
+        .estadistica h2 {
+            margin: 0;
+            font-size: 25px;
         }
 
-        .filtros input, .filtros select {
-            flex: 1;
-            min-width: 130px;
+        .panel {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
+        .panel h2 {
+            margin: 0 0 20px;
+            font-size: 19px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #344966;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
             padding: 11px;
             border: 1px solid #cbd7e5;
             border-radius: 8px;
+            font-family: Arial, sans-serif;
             font-size: 13px;
             color: #344966;
+        }
+
+        .campo textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .acciones-formulario {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
         }
 
         .tabla-contenedor {
@@ -174,69 +240,142 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 950px;
+            min-width: 1100px;
         }
 
-        thead { background: #eaf1fa; }
+        thead {
+            background: #eaf1fa;
+        }
 
         th {
-            padding: 16px 12px;
+            padding: 15px 12px;
             text-align: left;
             font-size: 13px;
             color: #263b5b;
         }
 
         td {
-            padding: 15px 12px;
+            padding: 14px 12px;
             border-top: 1px solid #e5ebf2;
             font-size: 13px;
         }
 
-        tbody tr:hover { background: #f7faff; }
-
-        .estado {
-            display: inline-block;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            background: #dcecff;
-            color: #1768c4;
+        tbody tr:hover {
+            background: #f7faff;
         }
 
-        .acciones a {
-            color: #1768c4;
-            text-decoration: none;
-            font-weight: bold;
+        .acciones {
+            display: flex;
+            gap: 10px;
         }
 
-        .paginacion {
-            padding: 18px 5px;
-            color: #60738d;
+        .editar,
+        .eliminar {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: bold;
             font-size: 13px;
         }
 
-        @media (max-width: 1200px) {
-            .estadisticas { grid-template-columns: repeat(3, 1fr); }
+        .editar {
+            color: #1768c4;
+        }
+
+        .eliminar {
+            color: #dc3545;
+        }
+
+        .mensaje {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .mensaje.exito {
+            display: block;
+            background: #d9f3e3;
+            color: #17663b;
+        }
+
+        .mensaje.error {
+            display: block;
+            background: #fce0e0;
+            color: #a12626;
+        }
+
+        .busqueda-tabla {
+            width: 100%;
+            max-width: 350px;
+            padding: 11px;
+            border: 1px solid #cbd7e5;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .vacio {
+            text-align: center;
+            padding: 25px;
+            color: #71839b;
+        }
+
+        @media (max-width: 1000px) {
+            .estadisticas {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 700px) {
-            .contenedor { flex-direction: column; }
-            .sidebar { width: 100%; }
-            .menu { display: flex; flex-wrap: wrap; }
-            .barra-superior { flex-wrap: wrap; }
-            .buscador { width: 100%; }
-            main { padding: 18px; }
-            .estadisticas { grid-template-columns: repeat(2, 1fr); }
-            .encabezado { align-items: flex-start; flex-direction: column; }
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .barra-superior {
+                flex-wrap: wrap;
+            }
+
+            .buscador {
+                width: 100%;
+            }
+
+            main {
+                padding: 18px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo,
+            .acciones-formulario {
+                grid-column: 1;
+            }
+
+            .encabezado {
+                align-items: flex-start;
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
+
 <div class="contenedor">
 
     <aside class="sidebar">
+
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
@@ -244,13 +383,13 @@
 
         <nav class="menu">
             <a href="/">Panel principal</a>
-            <a href="/casos" class="activo">Casos</a>
+            <a href="/casos">Casos</a>
             <a href="/incapacidades">Incapacidades</a>
             <a href="/licencias">Licencias</a>
             <a href="/colaboradores">Colaboradores</a>
             <a href="/documentos">Documentos</a>
             <a href="/seguimiento">Seguimiento</a>
-            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/gestion-cobros" class="activo">Gestión de cobros</a>
             <a href="/pagos">Pagos</a>
             <a href="/conciliaciones">Conciliaciones</a>
             <a href="/alertas">Alertas</a>
@@ -258,190 +397,521 @@
             <a href="/administracion">Administración</a>
             <a href="/configuracion">Configuración</a>
         </nav>
+
     </aside>
 
     <div class="contenido">
 
         <header class="barra-superior">
-            <input type="search" class="buscador"
+
+            <input type="search"
+                   class="buscador"
                    placeholder="Buscar en INTEK Salud...">
 
             <div class="usuario">
                 María Rodríguez
                 <span>Administradora</span>
             </div>
+
         </header>
 
         <main>
 
             <section class="encabezado">
                 <div>
-                    <h1>Casos</h1>
-                    <p>Administra todos los casos registrados en el sistema.</p>
+                    <h1>Gestión de cobros</h1>
+                    <p>Administra y realiza seguimiento a las gestiones de cobro de cada caso.</p>
                 </div>
 
-                <a class="boton" th:href="@{/incapacidades}">
-                    + Registrar caso
-                </a>
+                <button class="boton"
+                        onclick="mostrarFormulario()">
+                    + Nueva gestión
+                </button>
             </section>
+
+            <div id="mensaje" class="mensaje"></div>
 
             <section class="estadisticas">
+
                 <article class="estadistica">
-                    <p>Total casos</p>
-                    <h2 th:text="${totalCasos}">0</h2>
+                    <p>Total de gestiones</p>
+                    <h2 id="totalGestiones">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>Radicados</p>
-                    <h2 th:text="${radicados}">0</h2>
+                    <p>Gestiones de hoy</p>
+                    <h2 id="gestionesHoy">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>En revisión</p>
-                    <h2 th:text="${enRevision}">0</h2>
+                    <p>Casos relacionados</p>
+                    <h2 id="totalCasos">0</h2>
                 </article>
 
-                <article class="estadistica">
-                    <p>Aprobados</p>
-                    <h2 th:text="${aprobados}">0</h2>
-                </article>
-
-                <article class="estadistica">
-                    <p>Rechazados</p>
-                    <h2 th:text="${rechazados}">0</h2>
-                </article>
-
-                <article class="estadistica">
-                    <p>Pendientes</p>
-                    <h2 th:text="${pendientes}">0</h2>
-                </article>
             </section>
 
-            <form class="filtros" id="formularioFiltros"
-                  method="get" th:action="@{/casos}">
+            <section class="panel" id="panelFormulario">
 
-                <input type="text" name="consecutivo"
-                       placeholder="N.º Caso"
-                       th:value="${param.consecutivo}">
+                <h2 id="tituloFormulario">Registrar gestión de cobro</h2>
 
-                <input type="text" name="colaborador"
-                       placeholder="Colaborador o documento"
-                       th:value="${param.colaborador}">
+                <form id="formularioCobro" class="formulario">
 
-                <input type="text" name="tipo"
-                       placeholder="Tipo de novedad"
-                       th:value="${param.tipo}">
+                    <input type="hidden" id="idGestionCobro">
 
-                <select name="estado">
-                    <option value="">Todos los estados</option>
-                    <option value="RADICADO"
-                            th:selected="${param.estado != null and param.estado[0] == 'RADICADO'}">
-                        Radicado
-                    </option>
-                    <option value="EN REVISION"
-                            th:selected="${param.estado != null and param.estado[0] == 'EN REVISION'}">
-                        En revisión
-                    </option>
-                    <option value="APROBADO"
-                            th:selected="${param.estado != null and param.estado[0] == 'APROBADO'}">
-                        Aprobado
-                    </option>
-                    <option value="RECHAZADO"
-                            th:selected="${param.estado != null and param.estado[0] == 'RECHAZADO'}">
-                        Rechazado
-                    </option>
-                    <option value="PENDIENTE"
-                            th:selected="${param.estado != null and param.estado[0] == 'PENDIENTE'}">
-                        Pendiente
-                    </option>
-                </select>
+                    <div class="campo">
+                        <label for="idCaso">ID del caso *</label>
+                        <input type="number"
+                               id="idCaso"
+                               min="1"
+                               required
+                               placeholder="Ingrese el ID del caso">
+                    </div>
 
-                <input type="date" name="fechaInicio"
-                       title="Fecha inicial"
-                       th:value="${param.fechaInicio}">
+                    <div class="campo">
+                        <label for="fecha">Fecha de gestión *</label>
+                        <input type="date"
+                               id="fecha"
+                               required>
+                    </div>
 
-                <input type="date" name="fechaFin"
-                       title="Fecha final"
-                       th:value="${param.fechaFin}">
+                    <div class="campo">
+                        <label for="tipo">Tipo de gestión *</label>
+                        <select id="tipo" required>
+                            <option value="">Seleccione el tipo</option>
+                            <option value="RADICACION">Radicación</option>
+                            <option value="COBRO">Cobro</option>
+                            <option value="SEGUIMIENTO">Seguimiento</option>
+                            <option value="RECLAMACION">Reclamación</option>
+                            <option value="OTRO">Otro</option>
+                        </select>
+                    </div>
 
-                <button class="boton-limpiar" type="reset"
-                        onclick="window.location.href='/casos'; return false;">
-                    Limpiar
-                </button>
+                    <div class="campo">
+                        <label for="medio">Medio de contacto</label>
+                        <select id="medio">
+                            <option value="">Seleccione el medio</option>
+                            <option value="CORREO">Correo electrónico</option>
+                            <option value="TELEFONO">Teléfono</option>
+                            <option value="PRESENCIAL">Presencial</option>
+                            <option value="PLATAFORMA">Plataforma</option>
+                            <option value="OTRO">Otro</option>
+                        </select>
+                    </div>
 
-                <button class="boton" type="submit">Buscar</button>
-            </form>
+                    <div class="campo completo">
+                        <label for="fundamento">Fundamento de la gestión</label>
+                        <textarea id="fundamento"
+                                  placeholder="Describa el motivo de la gestión..."></textarea>
+                    </div>
 
-            <section class="tabla-contenedor">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Número de caso</th>
-                        <th>Colaborador</th>
-                        <th>Tipo de novedad</th>
-                        <th>Fecha inicio</th>
-                        <th>Fecha fin</th>
-                        <th>Entidad</th>
-                        <th>Estado</th>
-                        <th>Responsable</th>
-                        <th>Acciones</th>
-                    </tr>
-                    </thead>
+                    <div class="campo completo">
+                        <label for="respuesta">Respuesta recibida</label>
+                        <textarea id="respuesta"
+                                  placeholder="Registre la respuesta obtenida..."></textarea>
+                    </div>
 
-                    <tbody id="tablaCasos">
-                    <tr th:each="caso : ${casos}">
-                        <td th:text="${caso.consecutivo}">Número</td>
+                    <div class="campo">
+                        <label for="fechaCompromiso">Fecha de compromiso</label>
+                        <input type="date" id="fechaCompromiso">
+                    </div>
 
-                        <td th:text="${caso.colaborador != null ? caso.colaborador.nombreCompleto : 'Sin colaborador'}">
-                            Colaborador
-                        </td>
+                    <div class="acciones-formulario">
 
-                        <td th:text="${caso.codigoTipoNovedad}">Tipo</td>
+                        <button type="submit" class="boton" id="btnGuardar">
+                            Guardar gestión
+                        </button>
 
-                        <td th:text="${caso.fechaInicio}">Fecha inicio</td>
+                        <button type="button"
+                                class="boton-secundario"
+                                onclick="limpiarFormulario()">
+                            Cancelar
+                        </button>
 
-                        <td th:text="${caso.fechaFin != null ? caso.fechaFin : '-'}">
-                            Fecha fin
-                        </td>
+                    </div>
 
-                        <td>-</td>
+                </form>
 
-                        <td>
-                            <span class="estado" th:text="${caso.estado}">
-                                Estado
-                            </span>
-                        </td>
-
-                        <td>-</td>
-
-                        <td class="acciones">
-                            <a th:href="@{/seguimiento(consecutivo=${caso.consecutivo})}">
-                                Seguimiento
-                            </a>
-                        </td>
-                    </tr>
-
-                    <tr th:if="${#lists.isEmpty(casos)}">
-                        <td colspan="9">No hay casos registrados.</td>
-                    </tr>
-                    </tbody>
-                </table>
             </section>
 
-            <section class="paginacion">
-                <span th:if="${!#lists.isEmpty(casos)}"
-                      th:text="'Mostrando 1 - ' + ${#lists.size(casos)} +
-                      ' de ' + ${#lists.size(casos)} + ' registros'">
-                    Mostrando registros
-                </span>
+            <section class="panel">
 
-                <span th:if="${#lists.isEmpty(casos)}">
-                    No hay registros para mostrar.
-                </span>
+                <h2>Gestiones registradas</h2>
+
+                <input type="search"
+                       id="buscarTabla"
+                       class="busqueda-tabla"
+                       placeholder="Buscar por caso o tipo de gestión...">
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ID Caso</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Medio</th>
+                            <th>Fundamento</th>
+                            <th>Respuesta</th>
+                            <th>Fecha compromiso</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="tablaGestiones">
+                        <tr>
+                            <td colspan="9" class="vacio">
+                                Cargando gestiones...
+                            </td>
+                        </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
             </section>
 
         </main>
+
     </div>
+
 </div>
+
+<script>
+
+    const API = "/api/gestion-cobros";
+
+    let gestiones = [];
+
+    const formulario = document.getElementById("formularioCobro");
+
+    function mostrarMensaje(texto, tipo) {
+        const mensaje = document.getElementById("mensaje");
+
+        mensaje.textContent = texto;
+        mensaje.className = "mensaje " + tipo;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        setTimeout(() => {
+            mensaje.className = "mensaje";
+        }, 5000);
+    }
+
+    function escapar(valor) {
+        return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[caracter]);
+    }
+
+    function mostrarFormulario() {
+        document.getElementById("panelFormulario")
+            .scrollIntoView({ behavior: "smooth" });
+
+        document.getElementById("idCaso").focus();
+    }
+
+    function limpiarFormulario() {
+        formulario.reset();
+
+        document.getElementById("idGestionCobro").value = "";
+
+        document.getElementById("tituloFormulario").textContent =
+            "Registrar gestión de cobro";
+
+        document.getElementById("btnGuardar").textContent =
+            "Guardar gestión";
+    }
+
+    async function cargarGestiones() {
+
+        const tabla = document.getElementById("tablaGestiones");
+
+        try {
+
+            const respuesta = await fetch(API);
+
+            if (!respuesta.ok) {
+                throw new Error("No fue posible consultar las gestiones.");
+            }
+
+            gestiones = await respuesta.json();
+
+            if (!Array.isArray(gestiones)) {
+                throw new Error("La respuesta del servidor no tiene el formato esperado.");
+            }
+
+            actualizarEstadisticas();
+            pintarTabla(gestiones);
+
+        } catch (error) {
+
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="9" class="vacio">
+                        No se pudieron cargar las gestiones.
+                        Verifique la conexión con el servidor.
+                    </td>
+                </tr>
+            `;
+
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    function actualizarEstadisticas() {
+
+        const hoy = new Date().toLocaleDateString("en-CA");
+
+        const gestionesHoy = gestiones.filter(g => g.fecha === hoy);
+
+        const casosUnicos = new Set(
+            gestiones.map(g => g.idCaso)
+        );
+
+        document.getElementById("totalGestiones").textContent =
+            gestiones.length;
+
+        document.getElementById("gestionesHoy").textContent =
+            gestionesHoy.length;
+
+        document.getElementById("totalCasos").textContent =
+            casosUnicos.size;
+    }
+
+    function pintarTabla(datos) {
+
+        const tabla = document.getElementById("tablaGestiones");
+
+        if (!datos.length) {
+
+            tabla.innerHTML = `
+                <tr>
+                    <td colspan="9" class="vacio">
+                        No hay gestiones de cobro registradas.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        tabla.innerHTML = datos.map(g => `
+
+            <tr>
+                <td>${escapar(g.idGestionCobro)}</td>
+                <td>${escapar(g.idCaso)}</td>
+                <td>${escapar(g.fecha)}</td>
+                <td>${escapar(g.tipo)}</td>
+                <td>${escapar(g.medio || "-")}</td>
+                <td>${escapar(g.fundamento || "-")}</td>
+                <td>${escapar(g.respuesta || "-")}</td>
+                <td>${escapar(g.fechaCompromiso || "-")}</td>
+
+                <td>
+                    <div class="acciones">
+
+                        <button class="editar"
+                                onclick="editarGestion(${Number(g.idGestionCobro)})">
+                            Editar
+                        </button>
+
+                        <button class="eliminar"
+                                onclick="eliminarGestion(${Number(g.idGestionCobro)})">
+                            Eliminar
+                        </button>
+
+                    </div>
+                </td>
+            </tr>
+
+        `).join("");
+    }
+
+    formulario.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("idGestionCobro").value;
+
+        const gestion = {
+
+            idCaso: Number(document.getElementById("idCaso").value),
+
+            fecha: document.getElementById("fecha").value,
+
+            tipo: document.getElementById("tipo").value,
+
+            medio: document.getElementById("medio").value || null,
+
+            fundamento: document.getElementById("fundamento").value,
+
+            respuesta: document.getElementById("respuesta").value,
+
+            fechaCompromiso:
+                document.getElementById("fechaCompromiso").value || null
+
+        };
+
+        if (!gestion.idCaso || gestion.idCaso <= 0) {
+            mostrarMensaje("Debe ingresar un ID de caso válido.", "error");
+            return;
+        }
+
+        const url = id ? `${API}/${id}` : API;
+        const metodo = id ? "PUT" : "POST";
+
+        try {
+
+            const respuesta = await fetch(url, {
+
+                method: metodo,
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(gestion)
+
+            });
+
+            if (!respuesta.ok) {
+
+                const detalle = await respuesta.text();
+
+                throw new Error(
+                    detalle || "No se pudo guardar la gestión."
+                );
+            }
+
+            mostrarMensaje(
+                id
+                    ? "Gestión actualizada correctamente."
+                    : "Gestión registrada correctamente.",
+                "exito"
+            );
+
+            limpiarFormulario();
+
+            await cargarGestiones();
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "error");
+
+        }
+
+    });
+
+    async function editarGestion(id) {
+
+        try {
+
+            const respuesta = await fetch(`${API}/${id}`);
+
+            if (!respuesta.ok) {
+                throw new Error("No se encontró la gestión.");
+            }
+
+            const g = await respuesta.json();
+
+            document.getElementById("idGestionCobro").value =
+                g.idGestionCobro;
+
+            document.getElementById("idCaso").value = g.idCaso;
+
+            document.getElementById("fecha").value = g.fecha;
+
+            document.getElementById("tipo").value = g.tipo;
+
+            document.getElementById("medio").value = g.medio || "";
+
+            document.getElementById("fundamento").value =
+                g.fundamento || "";
+
+            document.getElementById("respuesta").value =
+                g.respuesta || "";
+
+            document.getElementById("fechaCompromiso").value =
+                g.fechaCompromiso || "";
+
+            document.getElementById("tituloFormulario").textContent =
+                "Editar gestión de cobro";
+
+            document.getElementById("btnGuardar").textContent =
+                "Actualizar gestión";
+
+            mostrarFormulario();
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "error");
+
+        }
+    }
+
+    async function eliminarGestion(id) {
+
+        if (!confirm("¿Está seguro de eliminar esta gestión de cobro?")) {
+            return;
+        }
+
+        try {
+
+            const respuesta = await fetch(`${API}/${id}`, {
+                method: "DELETE"
+            });
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo eliminar la gestión.");
+            }
+
+            mostrarMensaje(
+                "Gestión eliminada correctamente.",
+                "exito"
+            );
+
+            await cargarGestiones();
+
+        } catch (error) {
+
+            mostrarMensaje(error.message, "error");
+
+        }
+    }
+
+    document.getElementById("buscarTabla")
+        .addEventListener("input", function() {
+
+            const texto = this.value.toLowerCase();
+
+            const filtradas = gestiones.filter(g =>
+
+                String(g.idCaso).toLowerCase().includes(texto) ||
+
+                String(g.tipo || "").toLowerCase().includes(texto) ||
+
+                String(g.medio || "").toLowerCase().includes(texto)
+
+            );
+
+            pintarTabla(filtradas);
+        });
+
+    // Cargar registros al abrir la página
+    document.addEventListener("DOMContentLoaded", cargarGestiones);
+
+</script>
+
 </body>
 </html>
