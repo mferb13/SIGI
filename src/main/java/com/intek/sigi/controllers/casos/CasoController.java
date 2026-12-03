@@ -27,9 +27,16 @@ public class CasoController {
                 .body(casoService.registrarCaso(caso));
     }
 
-    // Listar casos
+    // Listar casos o buscar por consecutivo
     @GetMapping
-    public ResponseEntity<List<Caso>> listar() {
+    public ResponseEntity<List<Caso>> listar(
+            @RequestParam(required = false) String consecutivo) {
+
+        if (consecutivo != null && !consecutivo.isBlank()) {
+            return ResponseEntity.ok(
+                    casoService.buscarPorConsecutivo(consecutivo));
+        }
+
         return ResponseEntity.ok(casoService.listarCasos());
     }
 
@@ -44,9 +51,9 @@ public class CasoController {
     public ResponseEntity<Caso> actualizar(
             @PathVariable Long id,
             @RequestBody Caso caso) {
+
         return ResponseEntity.ok(
-                casoService.actualizarCaso(id, caso)
-        );
+                casoService.actualizarCaso(id, caso));
     }
 
     // Eliminar caso

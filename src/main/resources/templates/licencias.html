@@ -1,33 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Licencias | INTEK Salud</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #f1f5fb;
+            background: #f1f5fb;
             color: #172b4d;
         }
 
-        .contenedor {
-            display: flex;
-            min-height: 100vh;
+        .contenedor { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 235px;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
+            flex-shrink: 0;
         }
-
-        /* MENÚ LATERAL */
-
-        .sidebar { width: 235px; background: #f4f8fd; border-right: 1px solid #dce5f0; padding: 20px 12px; flex-shrink: 0; }
 
         .logo {
             font-size: 25px;
@@ -53,28 +49,21 @@
             font-size: 15px;
         }
 
-        .menu a:hover,
-        .menu a.activo {
+        .menu a:hover, .menu a.activo {
             background: #dcecff;
             color: #1457a0;
         }
 
-        /* CONTENIDO */
+        .contenido { flex: 1; min-width: 0; }
 
-        .contenido {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* BARRA SUPERIOR */
         .barra-superior {
-            height: 75px;
+            min-height: 75px;
             background: #f7faff;
             border-bottom: 1px solid #dce5f0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 15px 30px;
             gap: 20px;
         }
 
@@ -87,41 +76,19 @@
             background: #e9f0f9;
         }
 
-        .derecha {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .notif {
-            position: relative;
-            font-size: 20px;
-            color: #3b5675;
-        }
-
-        .notif .badge {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background: #e53935;
-            color: white;
-            font-size: 10px;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
         .usuario {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding-left: 20px;
-            border-left: 1px solid #dce5f0;
             font-size: 14px;
             font-weight: bold;
+        }
+
+        .usuario span {
+            display: block;
+            color: #71839b;
+            font-size: 12px;
+            font-weight: normal;
         }
 
         .avatar {
@@ -133,21 +100,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
         }
 
-        .usuario span {
-            display: block;
-            color: #71839b;
-            font-size: 12px;
-            font-weight: normal;
-        }
-
-        main {
-            padding: 30px;
-        }
-
-        /* ENCABEZADO */
+        main { padding: 30px; }
 
         .encabezado {
             display: flex;
@@ -163,25 +118,26 @@
             margin-bottom: 7px;
         }
 
-        .encabezado p {
-            color: #71839b;
-        }
+        .encabezado p { color: #71839b; }
 
-        .btn-nuevo {
+        button { cursor: pointer; }
+
+        .btn-nuevo, .btn-guardar {
             background: #176bb1;
             color: white;
             border: none;
             padding: 13px 20px;
             border-radius: 8px;
             font-weight: bold;
-            cursor: pointer;
         }
 
-        /* INDICADORES */
+        .btn-nuevo:hover, .btn-guardar:hover {
+            background: #12558e;
+        }
 
         .estadisticas {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
             margin-bottom: 22px;
         }
@@ -190,29 +146,23 @@
             background: white;
             border: 1px solid #dce5f0;
             border-radius: 10px;
-            padding: 16px;
+            padding: 18px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 2px 6px rgba(30, 60, 100, 0.04);
+            gap: 12px;
         }
 
         .icono {
-            width: 35px;
-            height: 35px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
+            background: #e1efff;
+            color: #2675ba;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
-            flex-shrink: 0;
         }
-
-        .azul { background: #e1efff; color: #2675ba; }
-        .verde { background: #e0f5e7; color: #239653; }
-        .amarillo { background: #fff3d5; color: #c58a17; }
-        .rojo { background: #fce6e6; color: #bd5151; }
-        .celeste { background: #e1f3fa; color: #3992b6; }
 
         .estadistica p {
             font-size: 12px;
@@ -220,11 +170,9 @@
         }
 
         .estadistica strong {
-            font-size: 19px;
+            font-size: 21px;
             color: #19365b;
         }
-
-        /* TARJETAS */
 
         .tarjeta {
             background: white;
@@ -232,14 +180,12 @@
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 18px;
-            box-shadow: 0 3px 8px rgba(30, 60, 100, 0.05);
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
         }
-
-        /* FILTROS */
 
         .filtros {
             display: grid;
-            grid-template-columns: 1.2fr 1.2fr 1fr 1.4fr;
+            grid-template-columns: 1.2fr 1.2fr 1fr;
             gap: 16px;
             align-items: end;
         }
@@ -255,8 +201,7 @@
             font-weight: bold;
         }
 
-        .campo input,
-        .campo select {
+        .campo input, .campo select {
             width: 100%;
             padding: 11px;
             border: 1px solid #d5dfeb;
@@ -273,11 +218,9 @@
             grid-column: 1 / -1;
         }
 
-        .btn-limpiar,
-        .btn-buscar {
+        .btn-limpiar, .btn-buscar {
             padding: 11px 20px;
             border-radius: 7px;
-            cursor: pointer;
             font-weight: bold;
         }
 
@@ -293,21 +236,15 @@
             border: none;
         }
 
-        /* TABLA */
-
-        .tabla-contenedor {
-            overflow-x: auto;
-        }
+        .tabla-contenedor { overflow-x: auto; }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 650px;
         }
 
-        thead {
-            background: #f3f7fc;
-        }
+        thead { background: #f3f7fc; }
 
         th {
             text-align: left;
@@ -324,138 +261,137 @@
             color: #263c58;
         }
 
-        tbody tr:hover {
-            background: #f8fbff;
-        }
+        tbody tr:hover { background: #f8fbff; }
 
-        .estado {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            white-space: nowrap;
-        }
-
-        .estado-activa {
-            background: #d9f3e2;
-            color: #19834a;
-        }
-
-        .estado-iniciar {
-            background: #fff0c2;
-            color: #a77a0b;
-        }
-
-        .estado-finalizada {
-            background: #e2eaf2;
-            color: #52677e;
-        }
-
-        .botones-tabla {
-            display: flex;
-            gap: 6px;
-        }
-
-        .btn-icono {
-            border: 1px solid #d0dce9;
-            background: #f5f9fd;
-            color: #42617e;
-            padding: 7px 9px;
-            border-radius: 6px;
-            cursor: pointer;
+        .mensaje {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
             font-size: 14px;
         }
 
-        /* PAGINACIÓN */
+        .exito {
+            background: #e0f5e7;
+            color: #19834a;
+        }
 
-        .paginacion {
+        .error {
+            background: #fce6e6;
+            color: #a52e2e;
+        }
+
+        .sin-registros {
+            text-align: center;
+            padding: 30px;
+            color: #71839b;
+        }
+
+        .acciones-tabla {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-editar, .btn-eliminar {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 11px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-editar { background: #176bb1; }
+        .btn-eliminar { background: #c94343; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,35,60,.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.visible { display: flex; }
+
+        .modal-contenido {
+            background: white;
+            width: 100%;
+            max-width: 560px;
+            border-radius: 12px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-encabezado {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            color: #61758e;
-            font-size: 13px;
+            margin-bottom: 22px;
         }
 
-        .paginas {
-            display: flex;
-            gap: 7px;
+        .modal-encabezado h2 {
+            color: #174b83;
+            font-size: 21px;
         }
 
-        .paginas button {
+        .cerrar {
             border: none;
             background: transparent;
-            padding: 8px 12px;
-            border-radius: 6px;
-            cursor: pointer;
+            font-size: 25px;
+            color: #71839b;
         }
 
-        .paginas .seleccionada {
-            background: #176bb1;
-            color: white;
+        .formulario {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
         }
 
-        /* RESPONSIVE */
+        .ancho-completo { grid-column: 1 / -1; }
 
-        @media (max-width: 1100px) {
-            .estadisticas {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .filtros {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .acciones-formulario {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 22px;
         }
 
-        @media (max-width: 700px) {
-            .contenedor {
-                flex-direction: column;
-            }
+        .btn-cancelar {
+            padding: 12px 18px;
+            border: 1px solid #cbd8e6;
+            background: white;
+            color: #37516d;
+            border-radius: 8px;
+        }
 
-            .sidebar {
-                width: 100%;
-            }
+        .ayuda {
+            font-size: 12px;
+            color: #71839b;
+            line-height: 1.5;
+        }
 
-            .menu {
-                display: flex;
-                flex-wrap: wrap;
-            }
+        @media (max-width: 900px) {
+            .contenedor { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .estadisticas { grid-template-columns: 1fr; }
+        }
 
-            .barra-superior {
-                height: auto;
-                padding: 15px;
-                flex-wrap: wrap;
-            }
-
-            .buscador {
-                width: 100%;
-            }
-
-            main {
-                padding: 18px;
-            }
-
+        @media (max-width: 650px) {
+            main { padding: 18px; }
+            .barra-superior { flex-wrap: wrap; }
+            .buscador { width: 100%; }
             .encabezado {
-                flex-direction: column;
                 align-items: flex-start;
-            }
-
-            .estadisticas {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .filtros {
-                grid-template-columns: 1fr;
-            }
-
-            .acciones-filtro {
-                grid-column: auto;
-            }
-
-            .paginacion {
                 flex-direction: column;
-                gap: 15px;
             }
+            .filtros, .formulario { grid-template-columns: 1fr; }
+            .ancho-completo { grid-column: auto; }
+            .acciones-filtro { grid-column: auto; }
         }
     </style>
 </head>
@@ -464,10 +400,7 @@
 
 <div class="contenedor">
 
-    <!-- MENÚ LATERAL -->
-
     <aside class="sidebar">
-
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
@@ -477,317 +410,357 @@
             <a href="/">Panel principal</a>
             <a href="/casos">Casos</a>
             <a href="/incapacidades">Incapacidades</a>
-            <a href="/licencias" class="activo"> Licencias</a>
-            <a href="colaboradores">Colaboradores</a>
-            <a href="documentos">Documentos</a>
+            <a href="/licencias" class="activo">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos">Documentos</a>
             <a href="/seguimiento">Seguimiento</a>
-            <a href="gestion-cobros">Gestión de cobros</a>
-            <a href="pagos">Pagos</a>
-            <a href="conciliaciones">Conciliaciones</a>
-            <a href="alertas">Alertas</a>
-            <a href="reportes">Reportes</a>
-            <a href="administracion">Administración</a>
-            <a href="configuracion">Configuración</a>
+            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/pagos">Pagos</a>
+            <a href="/conciliaciones">Conciliaciones</a>
+            <a href="/alertas">Alertas</a>
+            <a href="/reportes">Reportes</a>
+            <a href="/administracion">Administración</a>
+            <a href="/configuracion">Configuración</a>
         </nav>
-
     </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
 
     <div class="contenido">
 
-
         <header class="barra-superior">
+            <input type="search" class="buscador"
+                   placeholder="Buscar en INTEK Salud...">
 
-            <input
-                    type="search"
-                    class="buscador"
-                    placeholder="Buscar en INTEK Salud..."
-            >
-
-            <div class="derecha">
-
-                <div class="notif">
-                    ✉
-                    <span class="badge">1</span>
+            <div class="usuario">
+                <div class="avatar">MR</div>
+                <div>
+                    María Rodríguez
+                    <span>Administradora</span>
                 </div>
-
-                <div class="notif">
-                    🔔
-                    <span class="badge">3</span>
-                </div>
-
-                <div class="usuario">
-                    <div class="avatar">MR</div>
-
-                    <div>
-                        María Rodríguez
-                        <span>Administradora</span>
-                    </div>
-
-                    <span>⌄</span>
-                </div>
-
             </div>
-
         </header>
-
 
         <main>
 
-            <!-- ENCABEZADO -->
-
             <header class="encabezado">
-
                 <div>
                     <h1>Gestión de Licencias</h1>
                     <p>Administra las licencias del personal.</p>
                 </div>
 
-                <button type="button" class="btn-nuevo">
+                <button type="button" class="btn-nuevo"
+                        onclick="abrirFormulario()">
                     + Registrar licencia
                 </button>
-
             </header>
 
-            <!-- INDICADORES -->
+            <div th:if="${mensajeExito}" class="mensaje exito"
+                 th:text="${mensajeExito}"></div>
+
+            <div th:if="${mensajeError}" class="mensaje error"
+                 th:text="${mensajeError}"></div>
 
             <section class="estadisticas">
-
                 <div class="estadistica">
-                    <div class="icono azul">♙</div>
+                    <div class="icono">▤</div>
                     <div>
-                        <p>Total licencias</p>
-                        <strong>276</strong>
+                        <p>Total de licencias registradas</p>
+                        <strong th:text="${#lists.size(licencias)}">0</strong>
                     </div>
                 </div>
 
                 <div class="estadistica">
-                    <div class="icono verde">●</div>
+                    <div class="icono">▣</div>
                     <div>
-                        <p>Activas</p>
-                        <strong>85</strong>
+                        <p>Casos disponibles</p>
+                        <strong th:text="${#lists.size(casos)}">0</strong>
                     </div>
                 </div>
 
                 <div class="estadistica">
-                    <div class="icono celeste">➜</div>
+                    <div class="icono">＋</div>
                     <div>
-                        <p>Por iniciar</p>
-                        <strong>40</strong>
+                        <p>Tipos de licencia</p>
+                        <strong>4</strong>
                     </div>
                 </div>
-
-                <div class="estadistica">
-                    <div class="icono rojo">✓</div>
-                    <div>
-                        <p>Finalizadas</p>
-                        <strong>150</strong>
-                    </div>
-                </div>
-
-                <div class="estadistica">
-                    <div class="icono amarillo">◷</div>
-                    <div>
-                        <p>En revisión</p>
-                        <strong>1</strong>
-                    </div>
-                </div>
-
             </section>
 
-            <!-- FILTROS -->
-
             <section class="tarjeta">
-
                 <div class="filtros">
 
                     <div class="campo">
-                        <label>Colaborador</label>
-                        <input type="text" placeholder="Nombre del colaborador">
+                        <label for="filtroCaso">ID del caso</label>
+                        <input id="filtroCaso" type="text"
+                               placeholder="Buscar por ID">
                     </div>
 
                     <div class="campo">
-                        <label>Tipo de licencia</label>
-                        <select>
+                        <label for="filtroTipo">Tipo de licencia</label>
+                        <select id="filtroTipo">
                             <option value="">Todos los tipos</option>
-                            <option>Licencia de maternidad</option>
-                            <option>Licencia de paternidad</option>
-                            <option>Licencia parental</option>
-                            <option>Licencia por calamidad</option>
+                            <option value="maternidad">Maternidad</option>
+                            <option value="paternidad">Paternidad</option>
+                            <option value="parental">Parental</option>
+                            <option value="calamidad">Calamidad</option>
                         </select>
-                    </div>
-
-                    <div class="campo">
-                        <label>Estado</label>
-                        <select>
-                            <option value="">Todos los estados</option>
-                            <option>Activa</option>
-                            <option>Por iniciar</option>
-                            <option>Finalizada</option>
-                            <option>En revisión</option>
-                        </select>
-                    </div>
-
-                    <div class="campo">
-                        <label>Rango de fechas</label>
-                        <input type="text" placeholder="Desde - Hasta">
                     </div>
 
                     <div class="acciones-filtro">
-                        <button type="reset" class="btn-limpiar">Limpiar</button>
-                        <button type="button" class="btn-buscar">Buscar</button>
+                        <button type="button" class="btn-limpiar"
+                                onclick="limpiarFiltros()">
+                            Limpiar
+                        </button>
+                        <button type="button" class="btn-buscar"
+                                onclick="filtrarTabla()">
+                            Buscar
+                        </button>
                     </div>
 
                 </div>
-
             </section>
 
-            <!-- TABLA DE LICENCIAS -->
-
             <section class="tarjeta">
-
                 <div class="tabla-contenedor">
-
-                    <table>
-
+                    <table id="tablaLicencias">
                         <thead>
                         <tr>
-                            <th>Código</th>
-                            <th>Colaborador</th>
-                            <th>Tipo</th>
-                            <th>Fecha de inicio</th>
-                            <th>Fecha de finalización</th>
-                            <th>Número de días</th>
-                            <th>Entidad responsable</th>
-                            <th>Estado</th>
+                            <th>ID del caso</th>
+                            <th>Tipo de licencia</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Semanas de gestación</th>
                             <th>Acciones</th>
                         </tr>
                         </thead>
 
                         <tbody>
-
-                        <tr>
-                            <td>L-001</td>
-                            <td>Valentina Rojas</td>
-                            <td>Licencia de maternidad</td>
-                            <td>01/09/2026</td>
-                            <td>30/11/2026</td>
-                            <td>126</td>
-                            <td>EPS Sura</td>
-                            <td><span class="estado estado-activa">Activa</span></td>
+                        <tr th:each="licencia : ${licencias}">
+                            <td th:text="${licencia.idCaso}"></td>
+                            <td th:text="${licencia.tipoLicencia}"></td>
+                            <td th:text="${licencia.fechaNacimiento != null ? #temporals.format(licencia.fechaNacimiento, 'dd/MM/yyyy') : 'No aplica'}"></td>
+                            <td th:text="${licencia.semanasGestacion != null ? licencia.semanasGestacion : 'No aplica'}"></td>
                             <td>
-                                <div class="botones-tabla">
-                                    <button class="btn-icono" title="Editar">✎</button>
-                                    <button class="btn-icono" title="Historial">◷</button>
-                                    <button class="btn-icono" title="Eliminar">▤</button>
+                                <div class="acciones-tabla">
+                                    <button type="button"
+                                            class="btn-editar"
+                                            th:data-id="${licencia.idCaso}"
+                                            th:data-tipo="${licencia.tipoLicencia}"
+                                            th:data-fecha="${licencia.fechaNacimiento}"
+                                            th:data-semanas="${licencia.semanasGestacion}"
+                                            onclick="editarLicencia(this)">
+                                        Editar
+                                    </button>
+
+                                    <form method="post"
+                                          th:action="@{/licencias/eliminar/{id}(id=${licencia.idCaso})}"
+                                          onsubmit="return confirm('¿Seguro que deseas eliminar esta licencia?');">
+                                        <button type="submit"
+                                                class="btn-eliminar">
+                                            Eliminar
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
 
-                        <tr>
-                            <td>L-002</td>
-                            <td>Carlos Gómez</td>
-                            <td>Licencia de paternidad</td>
-                            <td>15/09/2026</td>
-                            <td>22/09/2026</td>
-                            <td>8</td>
-                            <td>Compensar</td>
-                            <td><span class="estado estado-activa">Activa</span></td>
-                            <td>
-                                <div class="botones-tabla">
-                                    <button class="btn-icono" title="Editar">✎</button>
-                                    <button class="btn-icono" title="Historial">◷</button>
-                                    <button class="btn-icono" title="Eliminar">▤</button>
-                                </div>
+                        <tr th:if="${#lists.isEmpty(licencias)}">
+                            <td colspan="5" class="sin-registros">
+                                Todavía no hay licencias registradas.
                             </td>
                         </tr>
-
-                        <tr>
-                            <td>L-003</td>
-                            <td>Laura Pérez</td>
-                            <td>Licencia parental</td>
-                            <td>01/10/2026</td>
-                            <td>30/11/2026</td>
-                            <td>61</td>
-                            <td>Sura</td>
-                            <td><span class="estado estado-iniciar">Por iniciar</span></td>
-                            <td>
-                                <div class="botones-tabla">
-                                    <button class="btn-icono" title="Editar">✎</button>
-                                    <button class="btn-icono" title="Historial">◷</button>
-                                    <button class="btn-icono" title="Eliminar">▤</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>L-004</td>
-                            <td>Andrés Martínez</td>
-                            <td>Licencia por calamidad</td>
-                            <td>25/07/2026</td>
-                            <td>28/07/2026</td>
-                            <td>4</td>
-                            <td>N/A</td>
-                            <td><span class="estado estado-finalizada">Finalizada</span></td>
-                            <td>
-                                <div class="botones-tabla">
-                                    <button class="btn-icono" title="Editar">✎</button>
-                                    <button class="btn-icono" title="Historial">◷</button>
-                                    <button class="btn-icono" title="Eliminar">▤</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>L-005</td>
-                            <td>María Sánchez</td>
-                            <td>Licencia de maternidad</td>
-                            <td>10/06/2026</td>
-                            <td>13/10/2026</td>
-                            <td>126</td>
-                            <td>Sanitas</td>
-                            <td><span class="estado estado-activa">Activa</span></td>
-                            <td>
-                                <div class="botones-tabla">
-                                    <button class="btn-icono" title="Editar">✎</button>
-                                    <button class="btn-icono" title="Historial">◷</button>
-                                    <button class="btn-icono" title="Eliminar">▤</button>
-                                </div>
-                            </td>
-                        </tr>
-
                         </tbody>
-
                     </table>
-
                 </div>
-
-            </section>
-
-            <!-- PAGINACIÓN -->
-
-            <section class="tarjeta paginacion">
-
-                <span>Mostrando 1 - 5 de 276 registros</span>
-
-                <div class="paginas">
-                    <button>‹</button>
-                    <button class="seleccionada">1</button>
-                    <button>2</button>
-                    <button>3</button>
-                    <button>...</button>
-                    <button>56</button>
-                    <button>›</button>
-                </div>
-
             </section>
 
         </main>
-
     </div>
-
 </div>
+
+<!-- FORMULARIO DE REGISTRO Y EDICIÓN -->
+
+<div class="modal" id="modalLicencia">
+    <div class="modal-contenido">
+
+        <div class="modal-encabezado">
+            <h2 id="tituloModal">Registrar licencia</h2>
+            <button type="button" class="cerrar"
+                    onclick="cerrarFormulario()">×</button>
+        </div>
+
+        <form id="formularioLicencia"
+              th:action="@{/licencias/registrar}"
+              th:object="${nuevaLicencia}"
+              method="post"
+              onsubmit="return validarFormulario()">
+
+            <div class="formulario">
+
+                <div class="campo ancho-completo">
+                    <label for="idCaso">Caso asociado *</label>
+                    <select id="idCaso" th:field="*{idCaso}" required>
+                        <option value="">Selecciona un caso</option>
+                        <option th:each="caso : ${casos}"
+                                th:value="${caso.idCaso}"
+                                th:text="${'Caso #' + caso.idCaso + ' - Consecutivo: ' + caso.consecutivo}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo ancho-completo">
+                    <label for="tipoLicencia">Tipo de licencia *</label>
+                    <select id="tipoLicencia"
+                            th:field="*{tipoLicencia}" required>
+                        <option value="">Selecciona el tipo</option>
+                        <option value="Maternidad">Licencia de maternidad</option>
+                        <option value="Paternidad">Licencia de paternidad</option>
+                        <option value="Parental">Licencia parental</option>
+                        <option value="Calamidad">Licencia por calamidad</option>
+                    </select>
+                </div>
+
+                <div class="campo ancho-completo">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fechaNacimiento"
+                           th:field="*{fechaNacimiento}">
+                    <span class="ayuda">
+                        Campo opcional según el tipo de licencia.
+                    </span>
+                </div>
+
+                <div class="campo ancho-completo">
+                    <label for="semanasGestacion">Semanas de gestación</label>
+                    <input type="number" id="semanasGestacion"
+                           th:field="*{semanasGestacion}"
+                           min="1" placeholder="Ejemplo: 32">
+                </div>
+
+            </div>
+
+            <div class="acciones-formulario">
+                <button type="button" class="btn-cancelar"
+                        onclick="cerrarFormulario()">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-guardar"
+                        id="botonGuardar">
+                    Guardar licencia
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    function abrirFormulario() {
+        const formulario = document.getElementById("formularioLicencia");
+
+        formulario.action = "/licencias/registrar";
+        formulario.reset();
+
+        document.getElementById("tituloModal").textContent =
+            "Registrar licencia";
+
+        document.getElementById("botonGuardar").textContent =
+            "Guardar licencia";
+
+        document.getElementById("idCaso").disabled = false;
+
+        document.getElementById("modalLicencia")
+            .classList.add("visible");
+    }
+
+    function editarLicencia(boton) {
+        const id = boton.dataset.id;
+        const formulario = document.getElementById("formularioLicencia");
+
+        formulario.action = "/licencias/actualizar/" + id;
+
+        document.getElementById("idCaso").value = id;
+        document.getElementById("idCaso").disabled = false;
+
+        document.getElementById("tipoLicencia").value =
+            boton.dataset.tipo || "";
+
+        document.getElementById("fechaNacimiento").value =
+            boton.dataset.fecha || "";
+
+        document.getElementById("semanasGestacion").value =
+            boton.dataset.semanas || "";
+
+        document.getElementById("tituloModal").textContent =
+            "Editar licencia";
+
+        document.getElementById("botonGuardar").textContent =
+            "Guardar cambios";
+
+        document.getElementById("modalLicencia")
+            .classList.add("visible");
+    }
+
+    function cerrarFormulario() {
+        document.getElementById("modalLicencia")
+            .classList.remove("visible");
+    }
+
+    function validarFormulario() {
+        const caso = document.getElementById("idCaso").value;
+        const tipo = document.getElementById("tipoLicencia").value;
+        const semanas =
+            document.getElementById("semanasGestacion").value;
+
+        if (!caso || !tipo) {
+            alert("Selecciona el caso y el tipo de licencia.");
+            return false;
+        }
+
+        if (semanas && Number(semanas) <= 0) {
+            alert("Las semanas de gestación deben ser mayores que cero.");
+            return false;
+        }
+
+        return true;
+    }
+
+    function filtrarTabla() {
+        const caso = document.getElementById("filtroCaso")
+            .value.toLowerCase();
+
+        const tipo = document.getElementById("filtroTipo")
+            .value.toLowerCase();
+
+        document.querySelectorAll("#tablaLicencias tbody tr")
+            .forEach(fila => {
+                const celdas = fila.querySelectorAll("td");
+
+                if (celdas.length < 4) return;
+
+                const coincideCaso =
+                    celdas[0].textContent.toLowerCase().includes(caso);
+
+                const coincideTipo =
+                    !tipo || celdas[1].textContent
+                        .toLowerCase().includes(tipo);
+
+                fila.style.display =
+                    coincideCaso && coincideTipo ? "" : "none";
+            });
+    }
+
+    function limpiarFiltros() {
+        document.getElementById("filtroCaso").value = "";
+        document.getElementById("filtroTipo").value = "";
+        filtrarTabla();
+    }
+
+    document.getElementById("modalLicencia")
+        .addEventListener("click", function(event) {
+            if (event.target === this) {
+                cerrarFormulario();
+            }
+        });
+</script>
 
 </body>
 </html>

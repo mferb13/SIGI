@@ -7,7 +7,9 @@ import com.intek.sigi.services.historial.HistorialEstadoService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @Transactional
@@ -23,6 +25,65 @@ public class CasoService {
         this.historialEstadoService = historialEstadoService;
     }
 
+    @Transactional(readOnly = true)
+    public List<Caso> filtrarCasos(
+            String consecutivo,
+            String colaborador,
+            String tipo,
+            String estado,
+            LocalDate fechaInicio,
+            LocalDate fechaFin) {
+
+        return casoRepository.findAll().stream()
+                .filter(c -> coincide(c.getConsecutivo(), consecutivo))
+                .filter(c -> {
+                    if (colaborador == null || colaborador.isBlank()) {
+                        return true;
+                    }
+
+                    String busqueda = normalizar(colaborador);
+
+                    return (c.getColaborador() != null &&
+                            (normalizar(c.getColaborador().getNombreCompleto())
+                                    .contains(busqueda) ||
+                                    normalizar(c.getColaborador().getDocumento())
+                                            .contains(busqueda)));
+                })
+                .filter(c -> coincide(c.getCodigoTipoNovedad(), tipo))
+                .filter(c -> coincideExacto(c.getEstado(), estado))
+                .filter(c -> fechaInicio == null ||
+                        (c.getFechaInicio() != null &&
+                                !c.getFechaInicio().isBefore(fechaInicio)))
+                .filter(c -> fechaFin == null ||
+                        (c.getFechaFin() != null &&
+                                !c.getFechaFin().isAfter(fechaFin)))
+                .toList();
+    }
+
+    private boolean coincide(String valor, String filtro) {
+        if (filtro == null || filtro.isBlank()) {
+            return true;
+        }
+
+        return valor != null &&
+                normalizar(valor).contains(normalizar(filtro));
+    }
+
+    private boolean coincideExacto(String valor, String filtro) {
+        if (filtro == null || filtro.isBlank()) {
+            return true;
+        }
+
+        return valor != null &&
+                normalizar(valor).equals(normalizar(filtro));
+    }
+
+    private String normalizar(String texto) {
+        return texto == null
+                ? ""
+                : texto.trim().toLowerCase(Locale.ROOT);
+    }
+
     public Caso registrarCaso(Caso caso) {
         validarCaso(caso);
         normalizarTextos(caso);
@@ -35,12 +96,23 @@ public class CasoService {
     }
 
     @Transactional(readOnly = true)
+    public List<Caso> buscarPorConsecutivo(String consecutivo) {
+        if (consecutivo == null || consecutivo.isBlank()) {
+            return listarCasos();
+        }
+
+        return casoRepository
+                .findByConsecutivoContainingIgnoreCase(consecutivo.trim());
+    }
+
+    @Transactional(readOnly = true)
     public Caso buscarCaso(Long id) {
         validarId(id);
 
         return casoRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("No se encontró el caso con ID: " + id));
+                        new RuntimeException(
+                                "No se encontró el caso con ID: " + id));
     }
 
     public Caso actualizarCaso(Long id, Caso datos) {
@@ -69,7 +141,8 @@ public class CasoService {
 
         Caso casoActualizado = casoRepository.save(caso);
 
-        if (!estadoAnterior.equalsIgnoreCase(estadoNuevo)) {
+        if (estadoAnterior != null && estadoNuevo != null &&
+                !estadoAnterior.equalsIgnoreCase(estadoNuevo)) {
             historialEstadoService.registrarCambio(
                     id,
                     estadoAnterior,
@@ -87,7 +160,8 @@ public class CasoService {
 
     private void validarId(Long id) {
         if (id == null || id <= 0) {
-            throw new IllegalArgumentException("El ID del caso no es válido");
+            throw new IllegalArgumentException(
+                    "El ID del caso no es válido");
         }
     }
 
@@ -95,6 +169,10 @@ public class CasoService {
         caso.setCanalRecepcion(caso.getCanalRecepcion().trim());
         caso.setEstado(caso.getEstado().trim());
         caso.setCodigoTipoNovedad(caso.getCodigoTipoNovedad().trim());
+
+        if (caso.getConsecutivo() != null) {
+            caso.setConsecutivo(caso.getConsecutivo().trim());
+        }
     }
 
     private void validarCaso(Caso caso) {
@@ -128,7 +206,8 @@ public class CasoService {
         }
 
         if (caso.getEstado() == null || caso.getEstado().isBlank()) {
-            throw new IllegalArgumentException("El estado es obligatorio");
+            throw new IllegalArgumentException(
+                    "El estado es obligatorio");
         }
 
         if (caso.getCodigoTipoNovedad() == null ||

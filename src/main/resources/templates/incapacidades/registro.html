@@ -1,35 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Incapacidades | INTEK Salud</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #f1f5fb;
+            background: #f1f5fb;
             color: #172b4d;
         }
 
-        /* CONTENEDOR GENERAL */
+        .contenedor { display: flex; min-height: 100vh; }
 
-        .contenedor {
-            display: flex;
-            min-height: 100vh;
+        .sidebar {
+            width: 235px;
+            flex-shrink: 0;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
         }
-
-        /* MENÚ LATERAL */
-
-        .sidebar { width: 235px; background: #f4f8fd; border-right: 1px solid #dce5f0; padding: 20px 12px; flex-shrink: 0; }
 
         .logo {
             font-size: 25px;
@@ -55,28 +49,21 @@
             font-size: 15px;
         }
 
-        .menu a:hover,
-        .menu a.activo {
-            background-color: #dcecff;
+        .menu a:hover, .menu a.activo {
+            background: #dcecff;
             color: #1457a0;
         }
 
-        /* CONTENIDO PRINCIPAL */
+        .contenido { flex: 1; min-width: 0; }
 
-        .contenido {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* BARRA SUPERIOR */
         .barra-superior {
-            height: 75px;
+            min-height: 75px;
             background: #f7faff;
             border-bottom: 1px solid #dce5f0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 15px 30px;
             gap: 20px;
         }
 
@@ -89,55 +76,7 @@
             background: #e9f0f9;
         }
 
-        .derecha {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .notif {
-            position: relative;
-            font-size: 20px;
-            color: #3b5675;
-        }
-
-        .notif .badge {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background: #e53935;
-            color: white;
-            font-size: 10px;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .usuario {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-left: 20px;
-            border-left: 1px solid #dce5f0;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #174b87;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-
+        .usuario { font-size: 14px; font-weight: bold; }
         .usuario span {
             display: block;
             color: #71839b;
@@ -145,40 +84,19 @@
             font-weight: normal;
         }
 
-        /* ÁREA DEL FORMULARIO */
+        main { padding: 30px; }
 
-        main {
-            padding: 30px;
-        }
-
-        .encabezado {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            gap: 15px;
-        }
-
-        .encabezado h1 {
-            margin: 0 0 7px;
-            font-size: 27px;
-            color: #174b83;
-        }
-
-        .encabezado p {
-            margin: 0;
-            color: #71839b;
-        }
-
-        /* TARJETAS */
+        .encabezado { margin-bottom: 20px; }
+        .encabezado h1 { margin-bottom: 7px; font-size: 27px; color: #174b83; }
+        .encabezado p { color: #71839b; }
 
         .tarjeta {
-            background-color: white;
+            background: white;
             border: 1px solid #dce5f0;
             border-radius: 12px;
             padding: 25px;
             margin-bottom: 22px;
-            box-shadow: 0 3px 8px rgba(30, 60, 100, 0.05);
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
         }
 
         .titulo-seccion {
@@ -188,8 +106,6 @@
             padding-bottom: 12px;
             border-bottom: 1px solid #e5edf6;
         }
-
-        /* CAMPOS DEL FORMULARIO */
 
         .formulario {
             display: grid;
@@ -204,121 +120,24 @@
             min-width: 0;
         }
 
-        .campo label {
-            font-size: 13px;
-            font-weight: bold;
-        }
+        .campo label { font-size: 13px; font-weight: bold; }
 
-        .campo input,
-        .campo select,
-        .campo textarea {
+        .campo input, .campo select, .campo textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #d5dfeb;
             border-radius: 7px;
             outline: none;
             font-size: 14px;
-            background-color: white;
+            background: white;
         }
 
-        .campo input:focus,
-        .campo select:focus,
-        .campo textarea:focus {
+        .campo input:focus, .campo select:focus, .campo textarea:focus {
             border-color: #2685ce;
         }
 
-        .completo {
-            grid-column: 1 / -1;
-        }
-
-        .campo textarea {
-            resize: vertical;
-            min-height: 85px;
-        }
-
-        /* ASISTENTE ZURI */
-
-        /* ASISTENTE ZURI FLOTANTE */
-
-        .zuri {
-            position: fixed;
-            top: 92px;
-            right: 20px;
-            width: 300px;
-            background: #f7faff;
-            border: 1px solid #dce5f0;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgba(30, 60, 100, 0.18);
-            z-index: 1000;
-        }
-
-        .zuri-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border-bottom: 1px solid #dce5f0;
-            font-weight: bold;
-            color: #0f2a4d;
-        }
-
-        .zuri-head .bot {
-            font-size: 24px;
-        }
-
-        .zuri-head .min {
-            margin-left: auto;
-            border: none;
-            background: none;
-            font-size: 20px;
-            cursor: pointer;
-            color: #52667f;
-            padding: 0;
-        }
-
-        .zuri-body {
-            padding: 14px;
-        }
-
-        .zuri-msg {
-            background: #dfeaf7;
-            border: 1px solid #c9d7e8;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 14px;
-            line-height: 1.5;
-            color: #344966;
-        }
-
-        .btn-soporte {
-            width: 100%;
-            margin-top: 12px;
-            background: #1560b8;
-            color: white;
-        }
-
-        .btn-ignorar {
-            width: 100%;
-            margin-top: 8px;
-            background: white;
-            color: #52667f;
-            border: 1px solid #c9d7e8;
-        }
-
-        .zuri.cerrado .zuri-body {
-            display: none;
-        }
-
-        @media (max-width: 700px) {
-            .zuri {
-                width: calc(100% - 30px);
-                right: 15px;
-                top: auto;
-                bottom: 15px;
-            }
-        }
-
-        /* BOTONES */
+        .campo textarea { resize: vertical; min-height: 85px; }
+        .completo { grid-column: 1 / -1; }
 
         .acciones {
             display: flex;
@@ -335,177 +154,138 @@
             font-weight: bold;
         }
 
-        .btn-limpiar {
-            background-color: #e8eef5;
-            color: #37516d;
+        .btn-limpiar { background: #e8eef5; color: #37516d; }
+        .btn-guardar { background: #176bb1; color: white; }
+        .btn-guardar:hover { background: #10548e; }
+        button:disabled { opacity: .6; cursor: wait; }
+
+        .mensaje-colaborador {
+            font-size: 12px;
+            min-height: 15px;
         }
 
-        .btn-guardar {
-            background-color: #176bb1;
-            color: white;
+        .zuri {
+            position: fixed;
+            top: 92px;
+            right: 20px;
+            width: 300px;
+            background: #f7faff;
+            border: 1px solid #dce5f0;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(30,60,100,.18);
+            z-index: 1000;
         }
 
-        .btn-guardar:hover {
-            background-color: #10548e;
+        .zuri-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #dce5f0;
+            font-weight: bold;
         }
 
-        /* DISEÑO RESPONSIVE */
-
-        @media (max-width: 1200px) {
-            .formulario {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+        .zuri-head .min {
+            margin-left: auto;
+            background: none;
+            font-size: 20px;
+            padding: 0 5px;
         }
 
-        @media (max-width: 700px) {
-            .contenedor {
-                flex-direction: column;
-            }
+        .zuri-body { padding: 14px; }
+        .zuri-msg {
+            background: #dfeaf7;
+            border: 1px solid #c9d7e8;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-            .sidebar {
-                width: 100%;
-            }
+        .btn-soporte, .btn-ignorar {
+            width: 100%;
+            margin-top: 10px;
+        }
 
-            .menu {
-                display: flex;
-                flex-wrap: wrap;
-            }
+        .btn-soporte { background: #1560b8; color: white; }
+        .btn-ignorar { background: white; color: #52667f; border: 1px solid #c9d7e8; }
+        .zuri.cerrado .zuri-body { display: none; }
+        .zuri.oculto { display: none; }
 
-            .barra-superior {
-                height: auto;
-                padding: 15px;
-                flex-wrap: wrap;
-            }
+        @media(max-width: 1200px) {
+            .formulario { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
 
-            .buscador {
-                width: 100%;
-            }
-
-            main {
-                padding: 18px;
-            }
-
-            .formulario {
-                grid-template-columns: 1fr;
-            }
-
-            .completo {
-                grid-column: auto;
-            }
-
-            .encabezado {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .acciones {
-                flex-direction: column;
-            }
+        @media(max-width: 700px) {
+            .contenedor { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .barra-superior { flex-wrap: wrap; padding: 15px; }
+            .buscador { width: 100%; }
+            main { padding: 18px; }
+            .formulario { grid-template-columns: 1fr; }
+            .completo { grid-column: auto; }
+            .acciones { flex-direction: column; }
+            .zuri { width: calc(100% - 30px); right: 15px; top: auto; bottom: 15px; }
         }
     </style>
 </head>
 
 <body>
-
 <div class="contenedor">
 
-    <!-- MENÚ LATERAL -->
-
     <aside class="sidebar">
-
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
         </div>
 
         <nav class="menu">
-            <a href="/"> Panel principal</a>
-            <a href="/casos"> Casos</a>
-            <a href="/incapacidades" class="activo"> Incapacidades</a>
-            <a href="licencias"> Licencias</a>
-            <a href="colaboradores"> Colaboradores</a>
-            <a href="documentos"> Documentos</a>
-            <a href="seguimiento"> Seguimiento</a>
-            <a href="gestion-cobros"> Gestión de cobros</a>
-            <a href="pagos"> Pagos</a>
-            <a href="conciliaciones">Conciliaciones</a>
-            <a href="alertas">Alertas</a>
-            <a href="reportes">Reportes</a>
-            <a href="administracion">Administración</a>
-            <a href="configuracion">Configuración</a>
+            <a href="/">Panel principal</a>
+            <a href="/casos">Casos</a>
+            <a href="/incapacidades" class="activo">Incapacidades</a>
+            <a href="/licencias">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos">Documentos</a>
+            <a href="/seguimiento">Seguimiento</a>
+            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/pagos">Pagos</a>
+            <a href="/conciliaciones">Conciliaciones</a>
+            <a href="/alertas">Alertas</a>
+            <a href="/reportes">Reportes</a>
+            <a href="/administracion">Administración</a>
+            <a href="/configuracion">Configuración</a>
         </nav>
-
     </aside>
-
-    <!-- CONTENIDO -->
 
     <div class="contenido">
 
-        <!-- BARRA SUPERIOR -->
-
-
         <header class="barra-superior">
+            <input type="search" class="buscador"
+                   placeholder="Buscar en INTEK Salud...">
 
-            <input
-                    type="search"
-                    class="buscador"
-                    placeholder="Buscar en INTEK Salud..."
-            >
-
-            <div class="derecha">
-
-                <div class="notif">
-                    ✉
-                    <span class="badge">1</span>
+            <div class="usuario">
+                <div>María Rodríguez
+                    <span>Administradora</span>
                 </div>
-
-                <div class="notif">
-                    🔔
-                    <span class="badge">3</span>
-                </div>
-
-                <div class="usuario">
-                    <div class="avatar">MR</div>
-
-                    <div>
-                        María Rodríguez
-                        <span>Administradora</span>
-                    </div>
-
-                    <span>⌄</span>
-                </div>
-
             </div>
-
         </header>
 
-
-        <!-- FORMULARIO -->
-
         <main>
-
             <header class="encabezado">
-                <div>
-                    <h1>Registro de Incapacidades</h1>
-                    <p>Registra y administra las incapacidades de los colaboradores.</p>
-                </div>
+                <h1>Registro de Incapacidades</h1>
+                <p>Registra y administra las incapacidades de los colaboradores.</p>
             </header>
 
-            <form>
-
-                <!-- DATOS DEL COLABORADOR -->
+            <form id="formularioIncapacidad">
 
                 <section class="tarjeta">
-
-                    <h2 class="titulo-seccion">
-                        01. Datos del colaborador
-                    </h2>
-
+                    <h2 class="titulo-seccion">01. Datos del colaborador</h2>
 
                     <div class="formulario">
 
                         <div class="campo">
-                            <label>Tipo de documento</label>
+                            <label for="tipoDocumento">Tipo de documento</label>
                             <select id="tipoDocumento">
                                 <option value="">Seleccionar</option>
                                 <option value="CC">CC</option>
@@ -515,151 +295,86 @@
                         </div>
 
                         <div class="campo">
-                            <label>Número de documento</label>
-                            <input
-                                    type="text"
-                                    id="documento"
-                                    placeholder="Número de documento"
-                            >
-                            <small id="mensajeColaborador"></small>
+                            <label for="documento">Número de documento</label>
+                            <input type="text" id="documento"
+                                   placeholder="Número de documento" required>
+                            <small id="mensajeColaborador" class="mensaje-colaborador"></small>
                         </div>
 
                         <div class="campo">
-                            <label>Nombre completo</label>
-                            <input
-                                    type="text"
-                                    id="nombreCompleto"
-                                    placeholder="Nombre del colaborador"
-                                    readonly
-                            >
+                            <label for="nombreCompleto">Nombre completo</label>
+                            <input type="text" id="nombreCompleto"
+                                   placeholder="Nombre del colaborador" readonly>
                         </div>
 
                         <div class="campo">
-                            <label>Área o dependencia</label>
-                            <input
-                                    type="text"
-                                    id="area"
-                                    placeholder="Área"
-                                    readonly
-                            >
+                            <label for="area">Área o dependencia</label>
+                            <input type="text" id="area" placeholder="Área" readonly>
                         </div>
 
                         <div class="campo">
-                            <label>Cargo</label>
-                            <input
-                                    type="text"
-                                    id="cargo"
-                                    placeholder="Cargo"
-                                    readonly
-                            >
+                            <label for="cargo">Cargo</label>
+                            <input type="text" id="cargo" placeholder="Cargo" readonly>
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoNovedad">Tipo de incapacidad</label>
+                            <select id="tipoNovedad" name="codigoTipoNovedad" required>
+                                <option value="">Seleccionar</option>
+                                <option th:each="tipo : ${tiposNovedad}"
+                                        th:value="${tipo.codigo}"
+                                        th:text="${tipo.nombre}">
+                                </option>
+                            </select>
                         </div>
 
                     </div>
-
-
-
-                    <div class="campo">
-                        <label>Tipo de incapacidad</label>
-                        <select id="tipoNovedad" name="codigoTipoNovedad" required>
-                            <option value="">Seleccionar</option>
-
-                            <option
-                                    th:each="tipo : ${tiposNovedad}"
-                                    th:value="${tipo.codigo}"
-                                    th:text="${tipo.nombre}">
-                            </option>
-
-                        </select>
-                    </div>
-
-
-                    <div class="campo">
-                            <label>Número de documento</label>
-                            <input type="text" placeholder="Número de documento">
-                        </div>
-
-                        <div class="campo">
-                            <label>Nombre completo</label>
-                            <input type="text" placeholder="Nombre del colaborador">
-                        </div>
-
-                        <div class="campo">
-                            <label>Área o dependencia</label>
-                            <input type="text" placeholder="Área">
-                        </div>
-
-                        <div class="campo">
-                            <label>Cargo</label>
-                            <input type="text" placeholder="Cargo">
-                        </div>
-
-
                 </section>
 
-                <!-- DATOS DE LA INCAPACIDAD -->
-
                 <section class="tarjeta">
-
-                    <h2 class="titulo-seccion">
-                        02. Datos de la incapacidad
-                    </h2>
+                    <h2 class="titulo-seccion">02. Datos de la incapacidad</h2>
 
                     <div class="formulario">
 
                         <div class="campo">
-                            <label>Número de incapacidad</label>
-                            <input type="text" placeholder="Consecutivo">
+                            <label for="consecutivo">Número de incapacidad</label>
+                            <input type="text" id="consecutivo"
+                                   placeholder="Consecutivo" required>
                         </div>
 
                         <div class="campo">
-                            <label>Fecha de expedición</label>
-                            <input type="date">
+                            <label for="fechaExpedicion">Fecha de expedición</label>
+                            <input type="date" id="fechaExpedicion" required>
                         </div>
 
                         <div class="campo">
-                            <label>Fecha de inicio</label>
-                            <input type="date">
+                            <label for="fechaInicio">Fecha de inicio</label>
+                            <input type="date" id="fechaInicio" required>
                         </div>
 
                         <div class="campo">
-                            <label>Fecha final</label>
-                            <input type="date">
+                            <label for="fechaFin">Fecha final</label>
+                            <input type="date" id="fechaFin" required>
                         </div>
 
                         <div class="campo">
-                            <label>Número de días</label>
-                            <input type="number" min="1" placeholder="Días">
+                            <label for="dias">Número de días</label>
+                            <input type="number" id="dias" min="1"
+                                   placeholder="Se calcula automáticamente" required>
                         </div>
 
                         <div class="campo">
-                            <label>Tipo de incapacidad</label>
-                            <select>
+                            <label for="origen">Origen de la incapacidad</label>
+                            <select id="origen" required>
                                 <option value="">Seleccionar</option>
-                                <option>Enfermedad general</option>
-                                <option>Accidente laboral</option>
-                                <option>Enfermedad laboral</option>
+                                <option value="COMUN">Común</option>
+                                <option value="LABORAL">Laboral</option>
                             </select>
                         </div>
 
                         <div class="campo">
-                            <label>Origen de la incapacidad</label>
-                            <select>
-                                <option value="">Seleccionar</option>
-                                <option>Común</option>
-                                <option>Laboral</option>
-                            </select>
-                        </div>
-
-                        <div class="campo">
-                            <label>Entidad (EPS)</label>
-                            <select>
-                                <option value="">Seleccionar entidad</option>
-                            </select>
-                        </div>
-
-                        <div class="campo">
-                            <label>¿Es prórroga?</label>
-                            <select>
+                            <label for="esProrroga">¿Es prórroga?</label>
+                            <select id="esProrroga" required>
                                 <option value="">Seleccionar</option>
                                 <option value="false">No</option>
                                 <option value="true">Sí</option>
@@ -667,85 +382,70 @@
                         </div>
 
                         <div class="campo completo">
-                            <label>Observaciones</label>
-                            <textarea placeholder="Escribe observaciones administrativas..."></textarea>
+                            <label for="observaciones">Observaciones</label>
+                            <textarea id="observaciones"
+                                      placeholder="Observaciones administrativas..."></textarea>
                         </div>
 
                     </div>
-
-
-
-                    <!-- BOTONES -->
 
                     <div class="acciones">
                         <button type="reset" class="btn-limpiar">
                             Limpiar
                         </button>
 
-                        <button type="submit" class="btn-guardar">
+                        <button type="submit" id="btnGuardar" class="btn-guardar">
                             Guardar incapacidad
                         </button>
                     </div>
-
                 </section>
 
             </form>
-
         </main>
-        <!-- ASISTENTE ZURI FLOTANTE -->
 
         <aside class="zuri" id="zuri">
-
             <div class="zuri-head">
-                <span class="bot">🤖</span>
-
+                <span>🤖</span>
                 Zuri, Asistente Inteligente
-
-                <button
-                        class="min"
-                        type="button"
-                        onclick="document.getElementById('zuri').classList.toggle('cerrado')">
-                    −
-                </button>
+                <button class="min" type="button" id="minZuri">−</button>
             </div>
 
             <div class="zuri-body">
-
                 <div class="zuri-msg">
                     ¡Hola! Soy Zuri, tu asistente de INTEK Salud.
-
-                    <p style="margin-top: 10px;">
-                        Estoy aquí para ayudarte con el registro de incapacidades.
-                        Próximamente podré analizar documentos, extraer información
-                        y ofrecer recomendaciones para diligenciar los formularios.
-                    </p>
+                    Estoy aquí para ayudarte con el registro de incapacidades.
                 </div>
 
-                <button type="button" class="btn-soporte">
+                <button type="button" class="btn-soporte" id="btnSoporte">
                     Consultar asistencia
                 </button>
 
-                <button type="button" class="btn-ignorar">
+                <button type="button" class="btn-ignorar" id="btnCerrarZuri">
                     Cerrar asistente
                 </button>
-
             </div>
-
         </aside>
-    </div>
 
+    </div>
 </div>
 
 <script>
-
+    const formulario = document.getElementById("formularioIncapacidad");
     const documento = document.getElementById("documento");
+    const mensaje = document.getElementById("mensajeColaborador");
+
+    let colaboradorEncontrado = false;
 
     documento.addEventListener("change", buscarColaborador);
+    documento.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            buscarColaborador();
+        }
+    });
 
     async function buscarColaborador() {
-
         const numeroDocumento = documento.value.trim();
-        const mensaje = document.getElementById("mensajeColaborador");
 
         const nombre = document.getElementById("nombreCompleto");
         const area = document.getElementById("area");
@@ -754,8 +454,9 @@
         nombre.value = "";
         area.value = "";
         cargo.value = "";
+        colaboradorEncontrado = false;
 
-        if (numeroDocumento === "") {
+        if (!numeroDocumento) {
             mensaje.textContent = "";
             return;
         }
@@ -763,7 +464,6 @@
         mensaje.textContent = "Buscando colaborador...";
 
         try {
-
             const respuesta = await fetch(
                 "/api/colaboradores/buscar?documento=" +
                 encodeURIComponent(numeroDocumento)
@@ -775,7 +475,7 @@
             }
 
             if (!respuesta.ok) {
-                throw new Error("Error al consultar el colaborador");
+                throw new Error("Error al consultar el colaborador.");
             }
 
             const colaborador = await respuesta.json();
@@ -784,19 +484,129 @@
             area.value = colaborador.area || "";
             cargo.value = colaborador.cargo || "";
 
-            mensaje.textContent = "Colaborador encontrado.";
+            colaboradorEncontrado = true;
+            mensaje.textContent = "Colaborador encontrado correctamente.";
 
         } catch (error) {
-
             mensaje.textContent = "No fue posible realizar la búsqueda.";
-
             console.error(error);
         }
     }
 
+    function calcularDias() {
+        const inicio = document.getElementById("fechaInicio").value;
+        const fin = document.getElementById("fechaFin").value;
+        const campoDias = document.getElementById("dias");
+
+        if (!inicio || !fin) {
+            campoDias.value = "";
+            return;
+        }
+
+        const fechaInicio = new Date(inicio + "T00:00:00");
+        const fechaFin = new Date(fin + "T00:00:00");
+
+        if (fechaFin < fechaInicio) {
+            campoDias.value = "";
+            alert("La fecha final no puede ser anterior a la fecha inicial.");
+            return;
+        }
+
+        const diferencia = Math.round(
+            (fechaFin - fechaInicio) / 86400000
+        );
+
+        campoDias.value = diferencia + 1;
+    }
+
+    document.getElementById("fechaInicio")
+        .addEventListener("change", calcularDias);
+
+    document.getElementById("fechaFin")
+        .addEventListener("change", calcularDias);
+
+    formulario.addEventListener("reset", function() {
+        colaboradorEncontrado = false;
+        mensaje.textContent = "";
+
+        document.getElementById("nombreCompleto").value = "";
+        document.getElementById("area").value = "";
+        document.getElementById("cargo").value = "";
+    });
+
+    formulario.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        if (!colaboradorEncontrado) {
+            alert("Primero busca y confirma el colaborador.");
+            documento.focus();
+            return;
+        }
+
+        const datos = {
+            documento: documento.value.trim(),
+            consecutivo: document.getElementById("consecutivo").value.trim(),
+            codigoTipoNovedad: document.getElementById("tipoNovedad").value,
+            fechaExpedicion: document.getElementById("fechaExpedicion").value,
+            fechaInicio: document.getElementById("fechaInicio").value,
+            fechaFin: document.getElementById("fechaFin").value,
+            dias: Number(document.getElementById("dias").value),
+            origen: document.getElementById("origen").value,
+            esProrroga: document.getElementById("esProrroga").value === "true"
+        };
+
+        if (!datos.documento || !datos.consecutivo ||
+            !datos.codigoTipoNovedad || !datos.fechaExpedicion ||
+            !datos.fechaInicio || !datos.fechaFin ||
+            !datos.dias || !datos.origen ||
+            document.getElementById("esProrroga").value === "") {
+            alert("Completa todos los campos obligatorios.");
+            return;
+        }
+
+        const boton = document.getElementById("btnGuardar");
+        boton.disabled = true;
+        boton.textContent = "Guardando...";
+
+        try {
+            const respuesta = await fetch(
+                "/api/incapacidades/registrar-completo",
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(datos)
+                }
+            );
+
+            if (!respuesta.ok) {
+                throw new Error(await respuesta.text());
+            }
+
+            alert("Incapacidad registrada correctamente.");
+            formulario.reset();
+
+        } catch (error) {
+            alert("No se pudo registrar: " + error.message);
+            console.error(error);
+
+        } finally {
+            boton.disabled = false;
+            boton.textContent = "Guardar incapacidad";
+        }
+    });
+
+    document.getElementById("minZuri").addEventListener("click", function() {
+        document.getElementById("zuri").classList.toggle("cerrado");
+    });
+
+    document.getElementById("btnCerrarZuri").addEventListener("click", function() {
+        document.getElementById("zuri").classList.add("oculto");
+    });
+
+    document.getElementById("btnSoporte").addEventListener("click", function() {
+        alert("Para asistencia con el registro, verifica los datos del colaborador y los campos obligatorios antes de guardar.");
+    });
 </script>
-</body>
-</html>
 
 </body>
 </html>

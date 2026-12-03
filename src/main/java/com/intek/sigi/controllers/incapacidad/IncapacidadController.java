@@ -1,8 +1,9 @@
-
 package com.intek.sigi.controllers.incapacidad;
 
 import com.intek.sigi.entities.Incapacidad;
 import com.intek.sigi.services.incapacidad.IncapacidadService;
+import com.intek.sigi.services.incapacidad.RegistroIncapacidadService;
+import com.intek.sigi.services.incapacidad.RegistroIncapacidadRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,9 +15,32 @@ import java.util.List;
 public class IncapacidadController {
 
     private final IncapacidadService service;
+    private final RegistroIncapacidadService registroService;
 
-    public IncapacidadController(IncapacidadService service) {
+    public IncapacidadController(
+            IncapacidadService service,
+            RegistroIncapacidadService registroService) {
         this.service = service;
+        this.registroService = registroService;
+    }
+
+    @PostMapping("/registrar-completo")
+    public ResponseEntity<Incapacidad> registrarCompleto(
+            @RequestBody RegistroIncapacidadRequest datos) {
+
+        Incapacidad incapacidad = registroService.registrar(
+                datos.getDocumento(),
+                datos.getConsecutivo(),
+                datos.getCodigoTipoNovedad(),
+                datos.getFechaExpedicion(),
+                datos.getFechaInicio(),
+                datos.getFechaFin(),
+                datos.getDias(),
+                datos.getOrigen(),
+                datos.isEsProrroga()
+        );
+
+        return ResponseEntity.status(201).body(incapacidad);
     }
 
     @PostMapping
@@ -32,8 +56,7 @@ public class IncapacidadController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Incapacidad> buscar(
-            @PathVariable Long id) {
+    public ResponseEntity<Incapacidad> buscar(@PathVariable Long id) {
         return ResponseEntity.ok(service.buscar(id));
     }
 
@@ -41,8 +64,7 @@ public class IncapacidadController {
     public ResponseEntity<Incapacidad> actualizar(
             @PathVariable Long id,
             @RequestBody Incapacidad incapacidad) {
-        return ResponseEntity.ok(
-                service.actualizar(id, incapacidad));
+        return ResponseEntity.ok(service.actualizar(id, incapacidad));
     }
 
     @DeleteMapping("/{id}")

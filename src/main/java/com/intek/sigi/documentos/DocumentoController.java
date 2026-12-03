@@ -3,10 +3,18 @@ package com.intek.sigi.controllers.documentos;
 
 import com.intek.sigi.entities.Documento;
 import com.intek.sigi.services.documentos.DocumentoService;
-import org.springframework.http.HttpStatus;
+import com.intek.sigi.services.documentos.DocumentoArchivoService;
+
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 @RestController
@@ -15,16 +23,22 @@ import java.util.List;
 public class DocumentoController {
 
     private final DocumentoService service;
+    private final DocumentoArchivoService archivoService;
 
-    public DocumentoController(DocumentoService service) {
+    public DocumentoController(
+            DocumentoService service,
+            DocumentoArchivoService archivoService) {
         this.service = service;
+        this.archivoService = archivoService;
     }
 
-    @PostMapping
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Documento> registrar(
-            @RequestBody Documento documento) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(service.registrar(documento));
+            @ModelAttribute Documento documento,
+            @RequestParam("archivo") org.springframework.web.multipart.MultipartFile archivo) {
+
+        Documento registrado = service.registrar(documento, archivo);
+        return ResponseEntity.status(201).body(registrado);
     }
 
     @GetMapping
@@ -37,11 +51,54 @@ public class DocumentoController {
         return ResponseEntity.ok(service.buscar(id));
     }
 
-    @PutMapping("/{id}")
+    @GetMapping("/{id}/archivo")
+    public ResponseEntity<Resource> visualizar(@PathVariable Long id) throws Exception {
+        Documento documento = service.buscar(id);
+        Path ruta = archivoService.obtenerRuta(documento.getRuta());
+
+        if (!Files.exists(ruta)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Resource archivo = new UrlResource(ruta.toUri());
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.inline()
+                                .filename(documento.getNombreArchivo())
+                                .build().toString())
+                .body(archivo);
+    }
+
+    @GetMapping("/{id}/descargar")
+    public ResponseEntity<Resource> descargar(@PathVariable Long id) throws Exception {
+        Documento documento = service.buscar(id);
+        Path ruta = archivoService.obtenerRuta(documento.getRuta());
+
+        if (!Files.exists(ruta)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Resource archivo = new UrlResource(ruta.toUri());
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment()
+                                .filename(documento.getNombreArchivo())
+                                .build().toString())
+                .body(archivo);
+    }
+
+    @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Documento> actualizar(
             @PathVariable Long id,
-            @RequestBody Documento documento) {
-        return ResponseEntity.ok(service.actualizar(id, documento));
+            @ModelAttribute Documento documento,
+            @RequestParam(value = "archivo", required = false)
+            org.springframework.web.multipart.MultipartFile archivo) {
+
+        return ResponseEntity.ok(service.actualizar(id, documento, archivo));
     }
 
     @DeleteMapping("/{id}")

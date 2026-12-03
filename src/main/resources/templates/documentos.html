@@ -1,17 +1,30 @@
+
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestor de Documentos | SIGI</title>
+
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg,#eaf1fa,#f5f8fd); color: #172b4d; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg,#eaf1fa,#f5f8fd);
+            color: #172b4d;
+        }
 
         .contenedor { display: flex; min-height: 100vh; }
 
-        /* SIDEBAR */
-        .sidebar { width: 235px; background: #f4f8fd; border-right: 1px solid #dce5f0; padding: 20px 12px; flex-shrink: 0; }
+        .sidebar {
+            width: 235px;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
+            flex-shrink: 0;
+        }
+
         .logo {
             font-size: 25px;
             font-weight: bold;
@@ -25,6 +38,7 @@
             color: #71839b;
             font-weight: normal;
         }
+
         .menu a {
             display: block;
             padding: 13px 12px;
@@ -35,271 +49,828 @@
             font-size: 15px;
         }
 
-        .menu a:hover,
-        .menu a.activo {
+        .menu a:hover, .menu a.activo {
             background: #dcecff;
             color: #1457a0;
         }
 
-        .menu hr { border: none; border-top: 1px solid #dce5f0; margin: 10px 0; }
-        /* CONTENIDO */
+        .menu hr {
+            border: none;
+            border-top: 1px solid #dce5f0;
+            margin: 10px 0;
+        }
+
         .contenido { flex: 1; min-width: 0; }
 
-        /* BARRA SUPERIOR */
-        .barra-superior { height: 75px; background: #f7faff; border-bottom: 1px solid #dce5f0; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; gap: 20px; }
-        .buscador { width: 55%; padding: 12px 18px; border: 1px solid #c9d7e8; border-radius: 25px; font-size: 14px; background: #e9f0f9; }
+        .barra-superior {
+            min-height: 75px;
+            background: #f7faff;
+            border-bottom: 1px solid #dce5f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            gap: 20px;
+        }
+
+        .buscador {
+            width: 55%;
+            padding: 12px 18px;
+            border: 1px solid #c9d7e8;
+            border-radius: 25px;
+            font-size: 14px;
+            background: #e9f0f9;
+        }
+
         .derecha { display: flex; align-items: center; gap: 22px; }
         .notif { position: relative; font-size: 20px; color: #3b5675; }
-        .notif .badge { position: absolute; top: -8px; right: -10px; background: #e53935; color: white; font-size: 10px; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .usuario { display: flex; align-items: center; gap: 10px; padding-left: 20px; border-left: 1px solid #dce5f0; font-size: 14px; font-weight: bold; }
-        .avatar { width: 36px; height: 36px; border-radius: 50%; background: #174b87; color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-        .usuario span { display: block; color: #71839b; font-size: 12px; font-weight: normal; }
 
-        /* MAIN */
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-left: 20px;
+            border-left: 1px solid #dce5f0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #174b87;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .usuario span {
+            display: block;
+            color: #71839b;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
         main { padding: 30px; }
-        .encabezado { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 18px; }
-        .encabezado h1 { font-size: 28px; color: #0f2a4d; margin-bottom: 4px; }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .encabezado h1 {
+            font-size: 28px;
+            color: #0f2a4d;
+            margin-bottom: 5px;
+        }
+
         .encabezado p { color: #344966; }
-        .btn-agregar { background: #1a66d6; color: white; padding: 13px 22px; border: none; border-radius: 8px; font-weight: bold; font-size: 15px; cursor: pointer; }
-        .btn-agregar:hover { background: #1453b0; }
 
-        /* FILTROS RÁPIDOS */
-        .barra-filtros { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-        .chips, .categorias { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .chip { padding: 8px 14px; border-radius: 18px; font-size: 14px; text-decoration: none; color: #172b4d; background: #eef4fb; }
-        .chip.verde { background: #cdeed6; }
-        .chip.amarillo { background: #fbe9bd; }
-        .chip.rojo { background: #f9d1d1; }
-        .chip.activo { outline: 2px solid #1a66d6; }
-        .separador { color: #9fb1c6; }
-        .categorias { background: white; border-radius: 22px; padding: 4px; }
-        .categorias a { padding: 8px 16px; border-radius: 18px; text-decoration: none; color: #344966; font-size: 14px; }
-        .categorias a.activo { background: #dcecff; color: #1457a0; }
+        button { cursor: pointer; }
 
-        /* TARJETAS */
-        .tarjeta { background: white; border: 1px solid #dce5f0; border-radius: 14px; padding: 14px; box-shadow: 0 3px 8px rgba(30,60,100,.05); }
-        .tarjeta-filtros { margin-bottom: 18px; }
+        .btn-agregar {
+            background: #1a66d6;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+        }
 
-        /* FORMULARIO DE BÚSQUEDA */
-        .filtros { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
-        .filtros .campo { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 170px; }
-        .filtros label { font-size: 14px; }
-        .filtros input, .filtros select { padding: 9px 10px; border: 1px solid #c9d7e8; border-radius: 7px; font-size: 14px; background: #f7faff; }
-        .filtros .botones { display: flex; gap: 10px; }
-        .btn-limpiar { background: white; color: #37516d; border: 1px solid #c9d7e8; padding: 10px 18px; border-radius: 7px; cursor: pointer; }
-        .btn-buscar { background: #1a66d6; color: white; border: none; padding: 10px 20px; border-radius: 7px; font-weight: bold; cursor: pointer; }
+        .btn-agregar:hover, .btn-buscar:hover { background: #1453b0; }
 
-        /* TABLA */
+        .tarjeta {
+            background: white;
+            border: 1px solid #dce5f0;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(130px, 1fr));
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .resumen .tarjeta { padding: 18px; }
+        .resumen p { color: #71839b; font-size: 14px; margin-bottom: 8px; }
+        .resumen strong { font-size: 25px; color: #174b87; }
+
+        .filtros {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            min-width: 170px;
+        }
+
+        .campo label { font-size: 14px; font-weight: bold; }
+
+        .campo input, .campo select {
+            padding: 10px;
+            border: 1px solid #c9d7e8;
+            border-radius: 7px;
+            font-size: 14px;
+            background: #f7faff;
+            width: 100%;
+        }
+
+        .botones { display: flex; gap: 9px; }
+
+        .btn-limpiar {
+            background: white;
+            color: #37516d;
+            border: 1px solid #c9d7e8;
+            padding: 10px 17px;
+            border-radius: 7px;
+        }
+
+        .btn-buscar {
+            background: #1a66d6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
         .tabla-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 950px; }
-        th { text-align: left; font-size: 15px; padding: 14px 8px; background: #f4f8fd; }
-        td { padding: 13px 8px; font-size: 15px; border-bottom: 1px solid #e5edf6; }
-        tr:last-child td { border-bottom: none; }
 
-        .estado { display: inline-block; color: white; padding: 5px 14px; border-radius: 14px; font-size: 14px; }
-        .estado.vigente { background: #2e9e4f; }
-        .estado.pendiente { background: #e6b422; }
-        .estado.rechazado { background: #d62d2d; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 14px;
+            padding: 14px 9px;
+            background: #f4f8fd;
+        }
+
+        td {
+            padding: 13px 9px;
+            font-size: 14px;
+            border-bottom: 1px solid #e5edf6;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .estado.recibido { background: #cdeed6; color: #17652e; }
+        .estado.pendiente { background: #fbe9bd; color: #805c00; }
 
         .acciones { display: flex; gap: 6px; }
-        .acciones button { width: 30px; height: 30px; border: 1px solid #d5dfeb; background: #f4f8fd; color: #5b7390; border-radius: 7px; cursor: pointer; }
+
+        .acciones button {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #d5dfeb;
+            background: #f4f8fd;
+            color: #37516d;
+            border-radius: 7px;
+        }
+
         .acciones button:hover { background: #dcecff; }
 
-        /* PAGINACIÓN */
-        .paginacion { display: flex; justify-content: space-between; align-items: center; background: white; border: 1px solid #dce5f0; border-radius: 12px; padding: 14px 20px; margin-top: 18px; font-size: 14px; flex-wrap: wrap; gap: 10px; }
-        .paginas { display: flex; align-items: center; gap: 8px; }
-        .paginas a { text-decoration: none; color: #344966; padding: 6px 11px; border-radius: 6px; }
-        .paginas a.activo { background: #1a66d6; color: white; }
-        .paginas a:hover:not(.activo) { background: #dcecff; }
+        .vacio {
+            text-align: center;
+            padding: 35px;
+            color: #71839b;
+        }
 
-        @media (max-width: 700px) {
+        .mensaje {
+            display: none;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .mensaje.exito { display: block; background: #d8f3df; color: #17652e; }
+        .mensaje.error { display: block; background: #fbdede; color: #a51f1f; }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,35,60,.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.mostrar { display: flex; }
+
+        .modal-contenido {
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .modal-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .modal-cabecera h2 { color: #174b87; font-size: 21px; }
+
+        .cerrar {
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            color: #71839b;
+        }
+
+        .formulario { display: flex; flex-direction: column; gap: 15px; }
+
+        .formulario input, .formulario select {
+            padding: 11px;
+            border: 1px solid #c9d7e8;
+            border-radius: 7px;
+            width: 100%;
+        }
+
+        .formulario label { font-size: 14px; font-weight: bold; }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+        }
+
+        .check input { width: auto; }
+
+        .modal-acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-guardar {
+            background: #1a66d6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 20px;
+            font-weight: bold;
+        }
+
+        .btn-cancelar {
+            background: white;
+            border: 1px solid #c9d7e8;
+            border-radius: 7px;
+            padding: 11px 20px;
+        }
+
+        .ayuda { font-size: 12px; color: #71839b; }
+
+        @media (max-width: 800px) {
             .contenedor { flex-direction: column; }
             .sidebar { width: 100%; }
             .menu { display: flex; flex-wrap: wrap; }
-            .barra-superior { height: auto; padding: 15px; flex-wrap: wrap; }
+            .barra-superior { flex-wrap: wrap; }
             .buscador { width: 100%; }
             main { padding: 18px; }
+            .resumen { grid-template-columns: 1fr; }
             .encabezado { flex-direction: column; }
         }
     </style>
 </head>
+
 <body>
 <div class="contenedor">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
         </div>
+
         <nav class="menu">
-            <a href="/"><span class="ico"></span> Panel principal</a>
-            <a href="/casos"><span class="ico"></span> Casos</a>
-            <a href="/incapacidades"><span class="ico"></span> Incapacidades</a>
-            <a href="/licencias"><span class="ico"></span> Licencias</a>
-            <a href="/colaboradores"><span class="ico"></span> Colaboradores</a>
-            <a href="/documentos" class="activo"><span class="ico"></span> Documentos</a>
-            <a href="seguimiento"><span class="ico"></span> Seguimiento</a>
-            <a href="gestion-cobros"><span class="ico"></span> Gestión de cobros</a>
-            <a href="pagos"><span class="ico"></span> Pagos</a>
-            <a href="conciliaciones"><span class="ico"></span> Conciliaciones</a>
-            <a href="alertas"><span class="ico"></span> Alertas</a>
-            <a href="reportes"><span class="ico"></span> Reportes</a>
+            <a href="/">Panel principal</a>
+            <a href="/casos">Casos</a>
+            <a href="/incapacidades">Incapacidades</a>
+            <a href="/licencias">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos" class="activo">Documentos</a>
+            <a href="/seguimiento">Seguimiento</a>
+            <a href="/gestion-cobros">Gestión de cobros</a>
+            <a href="/pagos">Pagos</a>
+            <a href="/conciliaciones">Conciliaciones</a>
+            <a href="/alertas">Alertas</a>
+            <a href="/reportes">Reportes</a>
             <hr>
-            <a href="administracion"><span class="ico"></span> Administración</a>
-            <a href="configuracion"><span class="ico"></span> Configuración</a>
+            <a href="/administracion">Administración</a>
+            <a href="/configuracion">Configuración</a>
         </nav>
     </aside>
 
     <div class="contenido">
 
-        <!-- BARRA SUPERIOR -->
         <header class="barra-superior">
             <input type="search" class="buscador" placeholder="Buscar en INTEK Salud...">
             <div class="derecha">
-                <div class="notif">✉<span class="badge">1</span></div>
-                <div class="notif">🔔<span class="badge">3</span></div>
+                <div class="notif">✉</div>
+                <div class="notif">🔔</div>
                 <div class="usuario">
                     <div class="avatar">MR</div>
                     <div>María Rodríguez<span>Administradora</span></div>
-                    <span>⌄</span>
                 </div>
             </div>
         </header>
 
         <main>
+
             <header class="encabezado">
                 <div>
                     <h1>Gestor de Documentos</h1>
                     <p>Gestiona y consulta los documentos del sistema.</p>
                 </div>
-                <button class="btn-agregar">＋ Cargar documento</button>
+
+                <button class="btn-agregar" onclick="abrirNuevo()">
+                    ＋ Cargar documento
+                </button>
             </header>
 
-            <!-- FILTROS RÁPIDOS -->
-            <div class="barra-filtros">
-                <div class="chips">
-                    <a href="#" class="chip">Todos (2.124)</a><span class="separador">|</span>
-                    <a href="#" class="chip verde">Completos (1.840)</a>
-                    <span class="separador">|</span>
-                    <a href="#" class="chip amarillo">Pendientes (214)</a>
-                    <span class="separador">|</span>
-                    <a href="#" class="chip rojo">Rechazados (70)</a>
-                </div>
-                <div class="categorias">
-                    <a href="#" class="activo">Todos</a>
-                    <a href="#">Incapacidades</a>
-                    <a href="#">Licencias</a>
-                    <a href="#">Pagos</a>
-                </div>
-            </div>
+            <div id="mensaje" class="mensaje"></div>
 
-            <!-- FILTROS DE BÚSQUEDA -->
-            <div class="tarjeta tarjeta-filtros">
-                <form class="filtros">
+            <section class="resumen">
+                <div class="tarjeta">
+                    <p>Total de documentos</p>
+                    <strong id="totalDocumentos"
+                            th:text="${#lists.size(documentos)}">0</strong>
+                </div>
+
+                <div class="tarjeta">
+                    <p>Documentos recibidos</p>
+                    <strong id="totalRecibidos">0</strong>
+                </div>
+
+                <div class="tarjeta">
+                    <p>Pendientes de recepción</p>
+                    <strong id="totalPendientes">0</strong>
+                </div>
+            </section>
+
+            <section class="tarjeta" style="margin-bottom:18px;">
+                <form id="filtros" class="filtros">
+
                     <div class="campo">
-                        <label>Buscar documento...</label>
-                        <input type="text">
+                        <label for="buscarNombre">Buscar documento</label>
+                        <input type="text" id="buscarNombre"
+                               placeholder="Nombre del archivo...">
                     </div>
+
                     <div class="campo">
-                        <label>Tipo de documento</label>
-                        <select>
-                            <option>Tipo de documento</option>
-                            <option>Incapacidad médica</option>
-                            <option>Soporte Licencia</option>
-                            <option>Certificado médico</option>
-                            <option>Documento identidad</option>
+                        <label for="filtrarTipo">Tipo de documento</label>
+                        <select id="filtrarTipo">
+                            <option value="">Todos los tipos</option>
+                            <option value="Incapacidad médica">Incapacidad médica</option>
+                            <option value="Soporte Licencia">Soporte Licencia</option>
+                            <option value="Certificado médico">Certificado médico</option>
+                            <option value="Documento identidad">Documento identidad</option>
+                            <option value="Otro">Otro</option>
                         </select>
                     </div>
+
                     <div class="campo">
-                        <label>Colaborador o Identificación</label>
-                        <input type="text">
+                        <label for="filtrarCaso">Caso asociado</label>
+                        <input type="number" id="filtrarCaso" placeholder="ID del caso">
                     </div>
+
                     <div class="campo">
-                        <label>Estado de validación</label>
-                        <select>
-                            <option value=""></option>
-                            <option>Vigente</option>
-                            <option>Pendiente de revisión</option>
-                            <option>Rechazado</option>
+                        <label for="filtrarRecibido">Recepción</label>
+                        <select id="filtrarRecibido">
+                            <option value="">Todos</option>
+                            <option value="true">Recibidos</option>
+                            <option value="false">Pendientes</option>
                         </select>
                     </div>
-                    <div class="campo">
-                        <label>Fecha de carga (Desde - Hasta)</label>
-                        <input type="date">
-                    </div>
+
                     <div class="botones">
-                        <button type="reset" class="btn-limpiar">Limpiar</button>
+                        <button type="button" class="btn-limpiar"
+                                onclick="limpiarFiltros()">Limpiar</button>
                         <button type="submit" class="btn-buscar">Buscar</button>
                     </div>
                 </form>
-            </div>
+            </section>
 
-            <!-- TABLA -->
-            <div class="tarjeta tabla-wrap">
+            <section class="tarjeta tabla-wrap">
                 <table>
                     <thead>
                     <tr>
-                        <th>Nombre del documento</th>
+                        <th>Documento</th>
                         <th>Tipo</th>
                         <th>Caso asociado</th>
-                        <th>Colaborador</th>
                         <th>Fecha de carga</th>
-                        <th>Estado de validación</th>
+                        <th>Recepción</th>
+                        <th>Original</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
-                    <tbody>
-                    <tr>
-                        <td>Incapacidad_AnaTorres.pdf</td><td>Incapacidad médica</td><td>Caso #1052</td><td>Ana Torres García</td><td>01/10/2026</td>
-                        <td><span class="estado vigente">Vigente</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
+
+                    <tbody id="tablaDocumentos">
+
+                    <tr th:each="documento : ${documentos}"
+                        th:attr="data-id=${documento.idDocumento},
+                                 data-nombre=${documento.nombreArchivo},
+                                 data-tipo=${documento.tipo},
+                                 data-caso=${documento.idCaso},
+                                 data-recibido=${documento.recibido},
+                                 data-original=${documento.esOriginal},
+                                 data-fecha=${documento.fechaCarga}">
+
+                        <td th:text="${documento.nombreArchivo}"></td>
+                        <td th:text="${documento.tipo}"></td>
+                        <td th:text="${'Caso #' + documento.idCaso}"></td>
+
+                        <td th:text="${documento.fechaCarga != null ?
+                                      #temporals.format(documento.fechaCarga, 'dd/MM/yyyy HH:mm') :
+                                      'Sin fecha'}"></td>
+
+                        <td>
+                            <span th:if="${documento.recibido}"
+                                  class="estado recibido">Recibido</span>
+                            <span th:unless="${documento.recibido}"
+                                  class="estado pendiente">Pendiente</span>
+                        </td>
+
+                        <td th:text="${documento.esOriginal ? 'Sí' : 'No'}"></td>
+
+                        <td class="acciones">
+                            <button type="button" title="Ver documento"
+                                    th:onclick="|verDocumento(${documento.idDocumento})|">👁</button>
+
+                            <button type="button" title="Descargar"
+                                    th:onclick="|descargarDocumento(${documento.idDocumento})|">⬇</button>
+
+                            <button type="button" title="Editar"
+                                    th:onclick="|editarDocumento(${documento.idDocumento})|">✎</button>
+
+                            <button type="button" title="Eliminar"
+                                    th:onclick="|eliminarDocumento(${documento.idDocumento})|">🗑</button>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Licencia_CarlosGomez.pdf</td><td>Soporte Licencia</td><td>Caso #1051</td><td>Carlos Gómez R.</td><td>20/09/2026</td>
-                        <td><span class="estado vigente">Vigente</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
+
+                    <tr th:if="${#lists.isEmpty(documentos)}" id="filaVaciaInicial">
+                        <td colspan="7" class="vacio">
+                            No hay documentos registrados todavía.
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Certificado_Medico_LauraPerez.pdf</td><td>Certificado médico</td><td>Caso #1050</td><td>Laura Pérez D.</td><td>18/09/2026</td>
-                        <td><span class="estado vigente">Vigente</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
-                    </tr>
-                    <tr>
-                        <td>Cedula_AndresMartinez.pdf</td><td>Documento identidad</td><td>-</td><td>Andrés Martínez</td><td>15/09/2026</td>
-                        <td><span class="estado pendiente">Pendiente de revisión</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
-                    </tr>
-                    <tr>
-                        <td>Cedula_AnaTorres.pdf</td><td>Documento identidad</td><td>-</td><td>Ana Torres García</td><td>10/09/2026</td>
-                        <td><span class="estado vigente">Vigente</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
-                    </tr>
-                    <tr>
-                        <td>Incapacidad_Rechazada_Daniela.pdf</td><td>Incapacidad médica</td><td>Caso #1049</td><td>Daniela Rojas</td><td>08/09/2026</td>
-                        <td><span class="estado rechazado">Rechazado</span></td>
-                        <td class="acciones"><button title="Descargar">⬇</button><button title="Ver">👁</button><button title="Editar">✎</button><button title="Eliminar">🗑</button></td>
-                    </tr>
+
                     </tbody>
                 </table>
-            </div>
+            </section>
 
-            <!-- PAGINACIÓN -->
-            <div class="paginacion">
-                <span>Mostrando 1 - 6 de 1.432 registros</span>
-                <div class="paginas">
-                    <a href="#">‹</a>
-                    <a href="#" class="activo">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <span>...</span>
-                    <a href="#">239</a>
-                    <a href="#">›</a>
-                </div>
-            </div>
         </main>
-
     </div>
 </div>
+
+<!-- MODAL DE REGISTRO Y EDICIÓN -->
+<div class="modal" id="modalDocumento">
+    <div class="modal-contenido">
+
+        <div class="modal-cabecera">
+            <h2 id="tituloModal">Cargar documento</h2>
+            <button class="cerrar" type="button" onclick="cerrarModal()">×</button>
+        </div>
+
+        <form id="formDocumento" class="formulario">
+
+            <input type="hidden" id="documentoId">
+
+            <div class="campo">
+                <label for="idCaso">Caso asociado</label>
+                <select id="idCaso" name="idCaso" required>
+                    <option value="">Seleccione un caso</option>
+                    <option th:each="caso : ${casos}"
+                            th:value="${caso.idCaso}"
+                            th:text="${'Caso #' + caso.idCaso}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo de documento</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Seleccione el tipo</option>
+                    <option value="Incapacidad médica">Incapacidad médica</option>
+                    <option value="Soporte Licencia">Soporte Licencia</option>
+                    <option value="Certificado médico">Certificado médico</option>
+                    <option value="Documento identidad">Documento identidad</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="archivo">Archivo PDF</label>
+                <input type="file" id="archivo" name="archivo"
+                       accept=".pdf,application/pdf">
+                <span class="ayuda" id="ayudaArchivo">
+                    Solo se permiten archivos PDF. Tamaño máximo: 10 MB.
+                </span>
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="esOriginal" name="esOriginal">
+                El documento es original
+            </label>
+
+            <label class="check">
+                <input type="checkbox" id="recibido" name="recibido">
+                Documento recibido
+            </label>
+
+            <div class="modal-acciones">
+                <button type="button" class="btn-cancelar"
+                        onclick="cerrarModal()">Cancelar</button>
+
+                <button type="submit" class="btn-guardar" id="btnGuardar">
+                    Guardar documento
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    const API = "/api/documentos";
+
+    const modal = document.getElementById("modalDocumento");
+    const formulario = document.getElementById("formDocumento");
+    const tabla = document.getElementById("tablaDocumentos");
+
+    function mostrarMensaje(texto, tipo) {
+        const mensaje = document.getElementById("mensaje");
+        mensaje.textContent = texto;
+        mensaje.className = "mensaje " + tipo;
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        setTimeout(() => {
+            mensaje.className = "mensaje";
+        }, 5000);
+    }
+
+    function abrirNuevo() {
+        formulario.reset();
+        document.getElementById("documentoId").value = "";
+        document.getElementById("tituloModal").textContent = "Cargar documento";
+        document.getElementById("btnGuardar").textContent = "Guardar documento";
+        document.getElementById("archivo").required = true;
+        document.getElementById("ayudaArchivo").textContent =
+            "Selecciona un archivo PDF. Tamaño máximo: 10 MB.";
+
+        modal.classList.add("mostrar");
+    }
+
+    function cerrarModal() {
+        modal.classList.remove("mostrar");
+        formulario.reset();
+    }
+
+    function obtenerValorBooleano(valor) {
+        return valor === true || valor === "true";
+    }
+
+    formulario.addEventListener("submit", async function(evento) {
+        evento.preventDefault();
+
+        const id = document.getElementById("documentoId").value;
+        const archivo = document.getElementById("archivo").files[0];
+
+        if (!id && !archivo) {
+            mostrarMensaje("Debes seleccionar un archivo PDF.", "error");
+            return;
+        }
+
+        if (archivo) {
+            if (!archivo.name.toLowerCase().endsWith(".pdf")) {
+                mostrarMensaje("El archivo debe tener formato PDF.", "error");
+                return;
+            }
+
+            if (archivo.size > 10 * 1024 * 1024) {
+                mostrarMensaje("El archivo supera el límite de 10 MB.", "error");
+                return;
+            }
+        }
+
+        const datos = new FormData();
+
+        datos.append("idCaso", document.getElementById("idCaso").value);
+        datos.append("tipo", document.getElementById("tipo").value);
+        datos.append("esOriginal", document.getElementById("esOriginal").checked);
+        datos.append("recibido", document.getElementById("recibido").checked);
+
+        if (archivo) {
+            datos.append("archivo", archivo);
+        }
+
+        const boton = document.getElementById("btnGuardar");
+        boton.disabled = true;
+        boton.textContent = "Guardando...";
+
+        try {
+            const respuesta = await fetch(
+                id ? `${API}/${id}` : API,
+                {
+                    method: id ? "PUT" : "POST",
+                    body: datos
+                }
+            );
+
+            if (!respuesta.ok) {
+                const detalle = await respuesta.text();
+                throw new Error(detalle || "No se pudo guardar el documento.");
+            }
+
+            cerrarModal();
+            mostrarMensaje(
+                id ? "Documento actualizado correctamente." :
+                    "Documento cargado correctamente.",
+                "exito"
+            );
+
+            setTimeout(() => location.reload(), 900);
+
+        } catch (error) {
+            mostrarMensaje(error.message, "error");
+        } finally {
+            boton.disabled = false;
+            boton.textContent = "Guardar documento";
+        }
+    });
+
+    function verDocumento(id) {
+        window.open(`${API}/${id}/archivo`, "_blank");
+    }
+
+    function descargarDocumento(id) {
+        window.location.href = `${API}/${id}/descargar`;
+    }
+
+    async function editarDocumento(id) {
+        try {
+            const respuesta = await fetch(`${API}/${id}`);
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo consultar el documento.");
+            }
+
+            const documento = await respuesta.json();
+
+            formulario.reset();
+
+            document.getElementById("documentoId").value = documento.idDocumento;
+            document.getElementById("idCaso").value = documento.idCaso;
+            document.getElementById("tipo").value = documento.tipo;
+            document.getElementById("esOriginal").checked = documento.esOriginal;
+            document.getElementById("recibido").checked = documento.recibido;
+
+            document.getElementById("archivo").required = false;
+            document.getElementById("tituloModal").textContent = "Editar documento";
+            document.getElementById("btnGuardar").textContent = "Actualizar documento";
+            document.getElementById("ayudaArchivo").textContent =
+                "Si deseas reemplazar el PDF, selecciona uno nuevo. Si no, deja el campo vacío.";
+
+            modal.classList.add("mostrar");
+
+        } catch (error) {
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    async function eliminarDocumento(id) {
+        if (!confirm("¿Estás seguro de que deseas eliminar este documento?")) {
+            return;
+        }
+
+        try {
+            const respuesta = await fetch(`${API}/${id}`, {
+                method: "DELETE"
+            });
+
+            if (!respuesta.ok) {
+                throw new Error("No se pudo eliminar el documento.");
+            }
+
+            mostrarMensaje("Documento eliminado correctamente.", "exito");
+            setTimeout(() => location.reload(), 900);
+
+        } catch (error) {
+            mostrarMensaje(error.message, "error");
+        }
+    }
+
+    function aplicarFiltros() {
+        const nombre = document.getElementById("buscarNombre").value.toLowerCase();
+        const tipo = document.getElementById("filtrarTipo").value.toLowerCase();
+        const caso = document.getElementById("filtrarCaso").value;
+        const recibido = document.getElementById("filtrarRecibido").value;
+
+        const filas = tabla.querySelectorAll("tr[data-id]");
+        let visibles = 0;
+        let recibidos = 0;
+        let pendientes = 0;
+
+        filas.forEach(fila => {
+            const nombreFila = (fila.dataset.nombre || "").toLowerCase();
+            const tipoFila = (fila.dataset.tipo || "").toLowerCase();
+            const casoFila = fila.dataset.caso || "";
+            const recibidoFila = fila.dataset.recibido;
+
+            const coincide =
+                nombreFila.includes(nombre) &&
+                (!tipo || tipoFila === tipo) &&
+                (!caso || casoFila === caso) &&
+                (!recibido || recibidoFila === recibido);
+
+            fila.style.display = coincide ? "" : "none";
+
+            if (coincide) {
+                visibles++;
+                if (recibidoFila === "true") recibidos++;
+                else pendientes++;
+            }
+        });
+
+        document.getElementById("totalDocumentos").textContent = visibles;
+        document.getElementById("totalRecibidos").textContent = recibidos;
+        document.getElementById("totalPendientes").textContent = pendientes;
+
+        let filaVacia = document.getElementById("filaVacia");
+
+        if (visibles === 0) {
+            if (!filaVacia) {
+                filaVacia = document.createElement("tr");
+                filaVacia.id = "filaVacia";
+                filaVacia.innerHTML =
+                    '<td colspan="7" class="vacio">No se encontraron documentos.</td>';
+                tabla.appendChild(filaVacia);
+            }
+        } else if (filaVacia) {
+            filaVacia.remove();
+        }
+    }
+
+    document.getElementById("filtros").addEventListener("submit", function(evento) {
+        evento.preventDefault();
+        aplicarFiltros();
+    });
+
+    document.getElementById("buscarNombre").addEventListener("input", aplicarFiltros);
+    document.getElementById("filtrarTipo").addEventListener("change", aplicarFiltros);
+    document.getElementById("filtrarCaso").addEventListener("input", aplicarFiltros);
+    document.getElementById("filtrarRecibido").addEventListener("change", aplicarFiltros);
+
+    function limpiarFiltros() {
+        document.getElementById("filtros").reset();
+        aplicarFiltros();
+    }
+
+    // Calcula los indicadores al cargar la página.
+    aplicarFiltros();
+
+    // Cierra el modal al hacer clic fuera de él.
+    modal.addEventListener("click", function(evento) {
+        if (evento.target === modal) cerrarModal();
+    });
+</script>
+
 </body>
 </html>

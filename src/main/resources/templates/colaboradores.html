@@ -144,8 +144,21 @@
                 <div>
                     <h1>Colaboradores</h1>
                     <p>Consulta y administra la información del personal.</p>
+
+                    <div th:if="${mensaje}"
+                         style="background:#d4edda; color:#155724; padding:12px; border-radius:7px; margin-top:12px;"
+                         th:text="${mensaje}">
+                    </div>
+
+                    <div th:if="${error}"
+                         style="background:#f8d7da; color:#721c24; padding:12px; border-radius:7px; margin-top:12px;"
+                         th:text="${error}">
+                    </div>
+
                 </div>
-                <button class="btn-agregar">＋ Agregar colaborador</button>
+                <a class="btn-agregar" th:href="@{/colaboradores/nuevo}">
+                    ＋ Agregar colaborador
+                </a>
             </header>
 
             <input type="search" class="buscador-tabla" placeholder="Buscar colaborador...">
@@ -164,51 +177,30 @@
                         <th>Acciones</th>
                     </tr>
                     </thead>
+
                     <tbody>
-                    <tr>
-                        <td>1.053.852.741</td><td>Ana Torres García</td><td>Analista de Proyectos</td><td>Análisis de Proyectos</td>
-                        <td>ana.torres@sigi.co</td><td>+57 310 456 7890</td><td><span class="estado">Active/Activo</span></td>
-                        <td class="acciones"><button title="Ver">✎</button><button title="Editar">✎</button><button title="Historial">⟲</button><button title="Desactivar">⏻</button></td>
+                    <tr th:each="colaborador : ${colaboradores}">
+                        <td th:text="${colaborador.documento}">Documento</td>
+                        <td th:text="${colaborador.nombreCompleto}">Nombre completo</td>
+                        <td th:text="${colaborador.cargo != null ? colaborador.cargo : '-'}">Cargo</td>
+                        <td th:text="${colaborador.area != null ? colaborador.area : '-'}">Área</td>
+                        <td th:text="${colaborador.correo != null ? colaborador.correo : '-'}">Correo</td>
+                        <td>-</td>
+                        <td>
+            <span class="estado"
+                  th:text="${colaborador.activo ? 'Activo' : 'Inactivo'}">
+                Activo
+            </span>
+                        </td>
+                        <td class="acciones">
+                            <button type="button" title="Ver">✎</button>
+                            <button type="button" title="Editar">✎</button>
+                            <button type="button" title="Historial">⟲</button>
+                            <button type="button" title="Desactivar">⏻</button>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>1.123.456.789</td><td>Carlos Gómez R.</td><td>Coordinador TI</td><td>Tecnología</td>
-                        <td>carlos.gomez@sigi.co</td><td>+57 320 123 4567</td><td><span class="estado">Active/Activo</span></td>
-                        <td class="acciones"><button title="Ver">✎</button><button title="Editar">✎</button><button title="Historial">⟲</button><button title="Eliminar">🗑</button></td>
-                    </tr>
-                    <tr>
-                        <td>1.067.654.321</td><td>Laura Pérez D.</td><td>Especialista Financiero</td><td>Finanzas</td>
-                        <td>laura.perez@sigi.co</td><td>+57 315 987 6543</td><td><span class="estado">Active/Activo</span></td>
-                        <td class="acciones"><button title="Ver">✎</button><button title="Editar">✎</button><button title="Historial">⟲</button><button title="Desactivar">⏻</button></td>
-                    </tr>
-                    <tr>
-                        <td>1.088.997.766</td><td>Andrés Martínez</td><td>Auxiliar Administrativo</td><td>Gestión Humana</td>
-                        <td>andres.martinez@sigi.co</td><td>+57 300 111 2233</td><td><span class="estado">Active/Activo</span></td>
-                        <td class="acciones"><button title="Ver">✎</button><button title="Editar">✎</button><button title="Historial">⟲</button><button title="Eliminar">🗑</button></td>
-                    </tr>
-                    <tr>
-                        <td>1.099.008.855</td><td>María Sánchez V.</td><td>Profesional Legal</td><td>Jurídica</td>
-                        <td>maria.sanchez@sigi.co</td><td>+57 318 777 8899</td><td><span class="estado">Active/Activo</span></td>
-                        <td class="acciones"><button title="Ver">✎</button><button title="Editar">✎</button><button title="Historial">⟲</button><button title="Desactivar">⏻</button></td>
+
+                    <tr th:if="${#lists.isEmpty(colaboradores)}">
+                        <td colspan="8">No hay colaboradores registrados.</td>
                     </tr>
                     </tbody>
-                </table>
-            </div>
-
-            <div class="paginacion">
-                <span>Mostrando 1 - 5 de 2.345 registros</span>
-                <div class="paginas">
-                    <a href="#">‹</a>
-                    <a href="#" class="activo">1</a>
-                    <a href="#">2</a>
-                    <a href="#">3</a>
-                    <span>...</span>
-                    <a href="#">469</a>
-                    <a href="#">›</a>
-                </div>
-            </div>
-        </main>
-
-    </div>
-</div>
-</body>
-</html>

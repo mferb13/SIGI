@@ -27,13 +27,22 @@ public class IncapacidadService {
     public Incapacidad registrar(Incapacidad incapacidad) {
         validar(incapacidad);
 
-        Caso caso = casoRepository.findById(incapacidad.getIdCaso())
-                .orElseThrow(() ->
-                        new RuntimeException("Caso no encontrado: "
-                                + incapacidad.getIdCaso()));
+        Long idCaso = incapacidad.getCaso() != null
+                ? incapacidad.getCaso().getIdCaso()
+                : incapacidad.getIdCaso();
 
+        if (idCaso == null || idCaso <= 0) {
+            throw new IllegalArgumentException(
+                    "El ID del caso es obligatorio");
+        }
+
+        Caso caso = casoRepository.findById(idCaso)
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Caso no encontrado: " + idCaso));
+
+        // La relación @MapsId asigna el ID automáticamente.
         incapacidad.setCaso(caso);
-        incapacidad.setIdCaso(caso.getIdCaso());
         incapacidad.setOrigen(incapacidad.getOrigen().trim());
 
         return repository.save(incapacidad);
@@ -75,12 +84,6 @@ public class IncapacidadService {
         if (incapacidad == null) {
             throw new IllegalArgumentException(
                     "Los datos son obligatorios");
-        }
-
-        if (incapacidad.getIdCaso() == null
-                || incapacidad.getIdCaso() <= 0) {
-            throw new IllegalArgumentException(
-                    "El ID del caso es obligatorio");
         }
 
         if (incapacidad.getOrigen() == null

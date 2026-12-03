@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar colaborador - SIGI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fb;
+            margin: 0;
+            padding: 35px;
+            color: #26364a;
+        }
+
+        .contenedor {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #2165b5;
+            margin-top: 0;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo label {
+            font-weight: bold;
+        }
+
+        .campo input {
+            padding: 12px;
+            border: 1px solid #ccd5e0;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .botones {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        button, .volver {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2165b5;
+            color: white;
+        }
+
+        .volver {
+            background: #e5eaf1;
+            color: #26364a;
+        }
+
+        .error {
+            color: #c62828;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <h1>Agregar colaborador</h1>
+    <p>Ingresa la información del nuevo colaborador.</p>
+
+    <div th:if="${error}"
+         style="color:#c62828; margin-bottom:15px;"
+         th:text="${error}">
+    </div>
+
+    <form th:action="@{/colaboradores/guardar}"
+          th:object="${colaborador}"
+          method="post">
+
+        <div class="formulario">
+
+            <div class="campo">
+                <label>Documento de identidad</label>
+                <input type="text" th:field="*{documento}"
+                       placeholder="Número de documento" required>
+            </div>
+
+            <div class="campo">
+                <label>Nombre completo</label>
+                <input type="text" th:field="*{nombreCompleto}"
+                       placeholder="Nombre completo" required>
+            </div>
+
+            <div class="campo">
+                <label>Cargo</label>
+                <input type="text" th:field="*{cargo}"
+                       placeholder="Cargo del colaborador">
+            </div>
+
+            <div class="campo">
+                <label>Área o dependencia</label>
+                <input type="text" th:field="*{area}"
+                       placeholder="Área">
+            </div>
+
+            <div class="campo">
+                <label>Correo electrónico</label>
+                <input type="email" th:field="*{correo}"
+                       placeholder="correo@empresa.com">
+            </div>
+
+        </div>
+
+        <div class="botones">
+            <button type="submit">Guardar colaborador</button>
+            <a th:href="@{/colaboradores}" class="volver">Cancelar</a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

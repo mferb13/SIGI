@@ -1,32 +1,30 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casos | INTEK Salud</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #f1f5fb;
+            background: #f1f5fb;
             color: #172b4d;
         }
 
-        .contenedor {
-            display: flex;
-            min-height: 100vh;
+        .contenedor { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 235px;
+            background: #f4f8fd;
+            border-right: 1px solid #dce5f0;
+            padding: 20px 12px;
+            flex-shrink: 0;
         }
-
-        /* MENÚ LATERAL */
-
-        .sidebar { width: 235px; background: #f4f8fd; border-right: 1px solid #dce5f0; padding: 20px 12px; flex-shrink: 0; }
-
 
         .logo {
             font-size: 25px;
@@ -52,28 +50,21 @@
             font-size: 15px;
         }
 
-        .menu a:hover,
-        .menu a.activo {
-            background-color: #dcecff;
+        .menu a:hover, .menu a.activo {
+            background: #dcecff;
             color: #1457a0;
         }
 
-        /* CONTENIDO */
+        .contenido { flex: 1; min-width: 0; }
 
-        .contenido {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* BARRA SUPERIOR */
         .barra-superior {
-            height: 75px;
+            min-height: 75px;
             background: #f7faff;
             border-bottom: 1px solid #dce5f0;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 30px;
+            padding: 15px 30px;
             gap: 20px;
         }
 
@@ -86,54 +77,7 @@
             background: #e9f0f9;
         }
 
-        .derecha {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .notif {
-            position: relative;
-            font-size: 20px;
-            color: #3b5675;
-        }
-
-        .notif .badge {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background: #e53935;
-            color: white;
-            font-size: 10px;
-            width: 17px;
-            height: 17px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .usuario {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-left: 20px;
-            border-left: 1px solid #dce5f0;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #174b87;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
+        .usuario { font-size: 14px; font-weight: bold; }
 
         .usuario span {
             display: block;
@@ -142,9 +86,7 @@
             font-weight: normal;
         }
 
-        main {
-            padding: 30px;
-        }
+        main { padding: 30px; }
 
         .encabezado {
             display: flex;
@@ -154,41 +96,42 @@
             gap: 15px;
         }
 
-        .encabezado h1 {
-            margin: 0 0 7px;
-            font-size: 27px;
-        }
+        .encabezado h1 { margin: 0 0 7px; font-size: 27px; }
+        .encabezado p { margin: 0; color: #71839b; }
 
-        .encabezado p {
-            margin: 0;
-            color: #71839b;
-        }
-
-        .boton {
-            background-color: #1768c4;
-            color: white;
+        .boton, .boton-limpiar {
+            display: inline-block;
             border: none;
             border-radius: 9px;
-            padding: 13px 18px;
+            padding: 12px 17px;
             font-size: 14px;
             cursor: pointer;
+            text-decoration: none;
+            text-align: center;
         }
 
-        /* ESTADÍSTICAS */
+        .boton { background: #1768c4; color: white; }
+        .boton:hover { background: #1256a3; }
+
+        .boton-limpiar {
+            background: #edf3fa;
+            color: #344966;
+            border: 1px solid #cbd7e5;
+        }
 
         .estadisticas {
             display: grid;
-            grid-template-columns: repeat(6, minmax(130px, 1fr));
+            grid-template-columns: repeat(6, minmax(120px, 1fr));
             gap: 12px;
             margin-bottom: 18px;
         }
 
         .estadistica {
-            background-color: white;
+            background: white;
             border: 1px solid #dce5f0;
             border-radius: 12px;
             padding: 16px;
-            box-shadow: 0 3px 8px rgba(30, 60, 100, 0.05);
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
         }
 
         .estadistica p {
@@ -197,26 +140,20 @@
             font-size: 13px;
         }
 
-        .estadistica h2 {
-            margin: 0;
-            font-size: 23px;
-        }
-
-        /* FILTROS */
+        .estadistica h2 { margin: 0; font-size: 23px; }
 
         .filtros {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            background-color: white;
+            background: white;
             padding: 15px;
             border: 1px solid #dce5f0;
             border-radius: 12px;
             margin-bottom: 18px;
         }
 
-        .filtros input,
-        .filtros select {
+        .filtros input, .filtros select {
             flex: 1;
             min-width: 130px;
             padding: 11px;
@@ -226,34 +163,21 @@
             color: #344966;
         }
 
-        .boton-limpiar {
-            background-color: #edf3fa;
-            color: #344966;
-            border: 1px solid #cbd7e5;
-            border-radius: 8px;
-            padding: 10px 15px;
-            cursor: pointer;
-        }
-
-        /* TABLA */
-
         .tabla-contenedor {
-            background-color: white;
+            background: white;
             border: 1px solid #dce5f0;
             border-radius: 12px;
             overflow-x: auto;
-            box-shadow: 0 3px 8px rgba(30, 60, 100, 0.05);
+            box-shadow: 0 3px 8px rgba(30,60,100,.05);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1050px;
+            min-width: 950px;
         }
 
-        thead {
-            background-color: #eaf1fa;
-        }
+        thead { background: #eaf1fa; }
 
         th {
             padding: 16px 12px;
@@ -268,9 +192,7 @@
             font-size: 13px;
         }
 
-        tbody tr:hover {
-            background-color: #f7faff;
-        }
+        tbody tr:hover { background: #f7faff; }
 
         .estado {
             display: inline-block;
@@ -278,131 +200,43 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
-        }
-
-        .activo {
-            background-color: #d5f4e5;
-            color: #16834d;
-        }
-
-        .pendiente {
-            background-color: #fff0bf;
-            color: #946800;
-        }
-
-        .cerrado {
-            background-color: #e2e8f0;
-            color: #536477;
-        }
-
-        .rechazado {
-            background-color: #ffe0e0;
-            color: #c02f2f;
-        }
-
-        .revision {
-            background-color: #dcecff;
+            background: #dcecff;
             color: #1768c4;
         }
 
-        .acciones {
-            white-space: nowrap;
+        .acciones a {
+            color: #1768c4;
+            text-decoration: none;
+            font-weight: bold;
         }
-
-        .acciones button {
-            border: none;
-            background: none;
-            font-size: 17px;
-            cursor: pointer;
-            margin-right: 5px;
-            color: #315477;
-        }
-
-        /* PAGINACIÓN */
 
         .paginacion {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
             padding: 18px 5px;
             color: #60738d;
             font-size: 13px;
         }
 
-        .paginas button {
-            padding: 9px 12px;
-            margin-left: 4px;
-            border: 1px solid #cbd7e5;
-            border-radius: 7px;
-            background-color: white;
-            cursor: pointer;
-        }
-
-        .paginas .seleccionada {
-            background-color: #1768c4;
-            color: white;
-        }
-
         @media (max-width: 1200px) {
-            .estadisticas {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            .estadisticas { grid-template-columns: repeat(3, 1fr); }
         }
 
         @media (max-width: 700px) {
-            .contenedor {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .menu {
-                display: flex;
-                flex-wrap: wrap;
-            }
-
-            .barra-superior {
-                height: auto;
-                padding: 15px;
-                flex-wrap: wrap;
-            }
-
-            .buscador {
-                width: 100%;
-            }
-
-            main {
-                padding: 18px;
-            }
-
-            .estadisticas {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .encabezado {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .paginacion {
-                flex-direction: column;
-                gap: 15px;
-                align-items: flex-start;
-            }
+            .contenedor { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .menu { display: flex; flex-wrap: wrap; }
+            .barra-superior { flex-wrap: wrap; }
+            .buscador { width: 100%; }
+            main { padding: 18px; }
+            .estadisticas { grid-template-columns: repeat(2, 1fr); }
+            .encabezado { align-items: flex-start; flex-direction: column; }
         }
     </style>
 </head>
 
 <body>
-
 <div class="contenedor">
 
-    <!-- MENÚ LATERAL -->
-
     <aside class="sidebar">
-
         <div class="logo">
             ♥ INTEK
             <span>SALUD | SIGI</span>
@@ -410,157 +244,136 @@
 
         <nav class="menu">
             <a href="/">Panel principal</a>
-            <a href="/casos" class="activo"> Casos</a>
-            <a href="/incapacidades"> Incapacidades</a>
-            <a href="/licencias"> Licencias</a>
-            <a href="/colaboradores"> Colaboradores</a>
-            <a href="/documentos"> Documentos</a>
-            <a href="/seguimiento"> Seguimiento</a>
+            <a href="/casos" class="activo">Casos</a>
+            <a href="/incapacidades">Incapacidades</a>
+            <a href="/licencias">Licencias</a>
+            <a href="/colaboradores">Colaboradores</a>
+            <a href="/documentos">Documentos</a>
+            <a href="/seguimiento">Seguimiento</a>
             <a href="/gestion-cobros">Gestión de cobros</a>
-            <a href="/pagos"> Pagos</a>
+            <a href="/pagos">Pagos</a>
             <a href="/conciliaciones">Conciliaciones</a>
             <a href="/alertas">Alertas</a>
-            <a href="/reportes"> Reportes</a>
-            <a href="/administracion"> Administración</a>
+            <a href="/reportes">Reportes</a>
+            <a href="/administracion">Administración</a>
             <a href="/configuracion">Configuración</a>
         </nav>
-
     </aside>
-
-    <!-- CONTENIDO PRINCIPAL -->
 
     <div class="contenido">
 
-
         <header class="barra-superior">
+            <input type="search" class="buscador"
+                   placeholder="Buscar en INTEK Salud...">
 
-            <input
-                    type="search"
-                    class="buscador"
-                    placeholder="Buscar en INTEK Salud..."
-            >
-
-            <div class="derecha">
-
-                <div class="notif">
-                    ✉
-                    <span class="badge">1</span>
-                </div>
-
-                <div class="notif">
-                    🔔
-                    <span class="badge">3</span>
-                </div>
-
-                <div class="usuario">
-                    <div class="avatar">MR</div>
-
-                    <div>
-                        María Rodríguez
-                        <span>Administradora</span>
-                    </div>
-
-                    <span>⌄</span>
-                </div>
-
+            <div class="usuario">
+                María Rodríguez
+                <span>Administradora</span>
             </div>
-
         </header>
 
         <main>
 
             <section class="encabezado">
-
                 <div>
                     <h1>Casos</h1>
                     <p>Administra todos los casos registrados en el sistema.</p>
                 </div>
 
-                <button class="boton" type="button">
+                <a class="boton" th:href="@{/incapacidades}">
                     + Registrar caso
-                </button>
-
+                </a>
             </section>
-
-            <!-- ESTADÍSTICAS -->
 
             <section class="estadisticas">
-
                 <article class="estadistica">
-                    <p>▣ Total casos</p>
-                    <h2>1.248</h2>
+                    <p>Total casos</p>
+                    <h2 th:text="${totalCasos}">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>▣ Activos</p>
-                    <h2>342</h2>
+                    <p>Radicados</p>
+                    <h2 th:text="${radicados}">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>▤ En revisión</p>
-                    <h2>120</h2>
+                    <p>En revisión</p>
+                    <h2 th:text="${enRevision}">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>✓ Aprobados</p>
-                    <h2>685</h2>
+                    <p>Aprobados</p>
+                    <h2 th:text="${aprobados}">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>✕ Rechazados</p>
-                    <h2>45</h2>
+                    <p>Rechazados</p>
+                    <h2 th:text="${rechazados}">0</h2>
                 </article>
 
                 <article class="estadistica">
-                    <p>▰ Pendientes</p>
-                    <h2>56</h2>
+                    <p>Pendientes</p>
+                    <h2 th:text="${pendientes}">0</h2>
                 </article>
-
             </section>
 
-            <!-- FILTROS -->
+            <form class="filtros" id="formularioFiltros"
+                  method="get" th:action="@{/casos}">
 
-            <form class="filtros">
+                <input type="text" name="consecutivo"
+                       placeholder="N.º Caso"
+                       th:value="${param.consecutivo}">
 
-                <input type="text" placeholder="N.º Caso">
+                <input type="text" name="colaborador"
+                       placeholder="Colaborador o documento"
+                       th:value="${param.colaborador}">
 
-                <input type="text" placeholder="Colaborador o documento">
+                <input type="text" name="tipo"
+                       placeholder="Tipo de novedad"
+                       th:value="${param.tipo}">
 
-                <select>
-                    <option value="">Tipo de novedad</option>
-                    <option>Incapacidad</option>
-                    <option>Licencia</option>
+                <select name="estado">
+                    <option value="">Todos los estados</option>
+                    <option value="RADICADO"
+                            th:selected="${param.estado != null and param.estado[0] == 'RADICADO'}">
+                        Radicado
+                    </option>
+                    <option value="EN REVISION"
+                            th:selected="${param.estado != null and param.estado[0] == 'EN REVISION'}">
+                        En revisión
+                    </option>
+                    <option value="APROBADO"
+                            th:selected="${param.estado != null and param.estado[0] == 'APROBADO'}">
+                        Aprobado
+                    </option>
+                    <option value="RECHAZADO"
+                            th:selected="${param.estado != null and param.estado[0] == 'RECHAZADO'}">
+                        Rechazado
+                    </option>
+                    <option value="PENDIENTE"
+                            th:selected="${param.estado != null and param.estado[0] == 'PENDIENTE'}">
+                        Pendiente
+                    </option>
                 </select>
 
-                <select>
-                    <option value="">Estado</option>
-                    <option>Activo</option>
-                    <option>Pendiente</option>
-                    <option>Cerrado</option>
-                    <option>Rechazado</option>
-                    <option>En revisión</option>
-                </select>
+                <input type="date" name="fechaInicio"
+                       title="Fecha inicial"
+                       th:value="${param.fechaInicio}">
 
-                <input type="date" title="Fecha inicial">
+                <input type="date" name="fechaFin"
+                       title="Fecha final"
+                       th:value="${param.fechaFin}">
 
-                <input type="date" title="Fecha final">
-
-                <button class="boton-limpiar" type="reset">
+                <button class="boton-limpiar" type="reset"
+                        onclick="window.location.href='/casos'; return false;">
                     Limpiar
                 </button>
 
-                <button class="boton" type="button">
-                    Buscar
-                </button>
-
+                <button class="boton" type="submit">Buscar</button>
             </form>
 
-            <!-- TABLA DE CASOS -->
-
             <section class="tabla-contenedor">
-
                 <table>
-
                     <thead>
                     <tr>
                         <th>Número de caso</th>
@@ -575,109 +388,60 @@
                     </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="tablaCasos">
+                    <tr th:each="caso : ${casos}">
+                        <td th:text="${caso.consecutivo}">Número</td>
 
-                    <tr>
-                        <td>1052</td>
-                        <td>Ana Torres</td>
-                        <td>Incapacidad</td>
-                        <td>01/10/2026</td>
-                        <td>15/10/2026</td>
-                        <td>EPS Sura</td>
-                        <td><span class="estado activo">Activo</span></td>
-                        <td>Laura Gómez</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
+                        <td th:text="${caso.colaborador != null ? caso.colaborador.nombreCompleto : 'Sin colaborador'}">
+                            Colaborador
+                        </td>
+
+                        <td th:text="${caso.codigoTipoNovedad}">Tipo</td>
+
+                        <td th:text="${caso.fechaInicio}">Fecha inicio</td>
+
+                        <td th:text="${caso.fechaFin != null ? caso.fechaFin : '-'}">
+                            Fecha fin
+                        </td>
+
+                        <td>-</td>
+
+                        <td>
+                            <span class="estado" th:text="${caso.estado}">
+                                Estado
+                            </span>
+                        </td>
+
+                        <td>-</td>
+
+                        <td class="acciones">
+                            <a th:href="@{/seguimiento(consecutivo=${caso.consecutivo})}">
+                                Seguimiento
+                            </a>
+                        </td>
                     </tr>
 
-                    <tr>
-                        <td>1051</td>
-                        <td>Carlos Gómez</td>
-                        <td>Licencia</td>
-                        <td>20/09/2026</td>
-                        <td>10/10/2026</td>
-                        <td>Compensar</td>
-                        <td><span class="estado pendiente">Pendiente</span></td>
-                        <td>Diego Ruiz</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
+                    <tr th:if="${#lists.isEmpty(casos)}">
+                        <td colspan="9">No hay casos registrados.</td>
                     </tr>
-
-                    <tr>
-                        <td>1050</td>
-                        <td>Laura Pérez</td>
-                        <td>Incapacidad</td>
-                        <td>18/09/2026</td>
-                        <td>02/10/2026</td>
-                        <td>Sura</td>
-                        <td><span class="estado cerrado">Cerrado</span></td>
-                        <td>Ana Torres</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
-                    </tr>
-
-                    <tr>
-                        <td>1049</td>
-                        <td>Daniela Rojas</td>
-                        <td>Licencia</td>
-                        <td>15/09/2026</td>
-                        <td>29/09/2026</td>
-                        <td>Salud Total</td>
-                        <td><span class="estado rechazado">Rechazado</span></td>
-                        <td>Carlos Díaz</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
-                    </tr>
-
-                    <tr>
-                        <td>1048</td>
-                        <td>Miguel López</td>
-                        <td>Incapacidad</td>
-                        <td>12/09/2026</td>
-                        <td>26/09/2026</td>
-                        <td>EPS Sura</td>
-                        <td><span class="estado activo">Activo</span></td>
-                        <td>Laura Gómez</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
-                    </tr>
-
-                    <tr>
-                        <td>1047</td>
-                        <td>Sofía Castro</td>
-                        <td>Licencia</td>
-                        <td>05/09/2026</td>
-                        <td>25/09/2026</td>
-                        <td>Sanitas</td>
-                        <td><span class="estado revision">En revisión</span></td>
-                        <td>Diego Ruiz</td>
-                        <td class="acciones">👁 ✎ ↓ 🗑</td>
-                    </tr>
-
                     </tbody>
-
                 </table>
-
             </section>
 
-            <!-- PAGINACIÓN -->
-
             <section class="paginacion">
+                <span th:if="${!#lists.isEmpty(casos)}"
+                      th:text="'Mostrando 1 - ' + ${#lists.size(casos)} +
+                      ' de ' + ${#lists.size(casos)} + ' registros'">
+                    Mostrando registros
+                </span>
 
-                <span>Mostrando 1 - 6 de 1.248 registros</span>
-
-                <div class="paginas">
-                    <button type="button">‹</button>
-                    <button type="button" class="seleccionada">1</button>
-                    <button type="button">2</button>
-                    <button type="button">3</button>
-                    <button type="button">...</button>
-                    <button type="button">250</button>
-                    <button type="button">›</button>
-                </div>
-
+                <span th:if="${#lists.isEmpty(casos)}">
+                    No hay registros para mostrar.
+                </span>
             </section>
 
         </main>
-
     </div>
-
 </div>
-
 </body>
 </html>
