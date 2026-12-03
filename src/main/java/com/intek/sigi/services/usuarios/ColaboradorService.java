@@ -29,7 +29,16 @@ public class ColaboradorService {
         return colaboradorRepository.findByDocumento(documento);
     }
 
+    @Transactional(readOnly = true)
+    public Optional<Colaborador> buscarPorId(Integer id) {
+        return colaboradorRepository.findById(id);
+    }
+
     public Colaborador guardar(Colaborador colaborador) {
+        return colaboradorRepository.save(colaborador);
+    }
+
+    public Colaborador actualizar(Colaborador colaborador) {
         return colaboradorRepository.save(colaborador);
     }
 }

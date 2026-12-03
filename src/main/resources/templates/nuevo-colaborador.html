@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agregar colaborador - SIGI</title>
+    <title>Colaborador | SIGI</title>
 
     <style>
         body {
@@ -24,10 +24,7 @@
             box-shadow: 0 3px 15px rgba(0,0,0,0.08);
         }
 
-        h1 {
-            color: #2165b5;
-            margin-top: 0;
-        }
+        h1 { color: #2165b5; margin-top: 0; }
 
         .formulario {
             display: grid;
@@ -41,9 +38,7 @@
             gap: 8px;
         }
 
-        .campo label {
-            font-weight: bold;
-        }
+        .campo label { font-weight: bold; }
 
         .campo input {
             padding: 12px;
@@ -67,25 +62,14 @@
             font-size: 15px;
         }
 
-        button {
-            background: #2165b5;
-            color: white;
-        }
+        button { background: #2165b5; color: white; }
 
-        .volver {
-            background: #e5eaf1;
-            color: #26364a;
-        }
+        .volver { background: #e5eaf1; color: #26364a; }
 
-        .error {
-            color: #c62828;
-            margin-top: 15px;
-        }
+        .error { color: #c62828; margin-bottom: 15px; }
 
         @media (max-width: 600px) {
-            .formulario {
-                grid-template-columns: 1fr;
-            }
+            .formulario { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -94,17 +78,24 @@
 
 <div class="contenedor">
 
-    <h1>Agregar colaborador</h1>
-    <p>Ingresa la información del nuevo colaborador.</p>
+    <h1 th:text="${colaborador.idColaborador == null ?
+        'Agregar colaborador' : 'Editar colaborador'}">
+        Colaborador
+    </h1>
 
-    <div th:if="${error}"
-         style="color:#c62828; margin-bottom:15px;"
-         th:text="${error}">
-    </div>
+    <p th:text="${colaborador.idColaborador == null ?
+        'Ingresa la información del nuevo colaborador.' :
+        'Modifica la información del colaborador.'}">
+    </p>
 
-    <form th:action="@{/colaboradores/guardar}"
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="${colaborador.idColaborador == null ?
+            '/colaboradores/guardar' : '/colaboradores/actualizar'}"
           th:object="${colaborador}"
           method="post">
+
+        <input type="hidden" th:field="*{idColaborador}">
 
         <div class="formulario">
 
@@ -141,7 +132,12 @@
         </div>
 
         <div class="botones">
-            <button type="submit">Guardar colaborador</button>
+            <button type="submit"
+                    th:text="${colaborador.idColaborador == null ?
+                    'Guardar colaborador' : 'Guardar cambios'}">
+                Guardar
+            </button>
+
             <a th:href="@{/colaboradores}" class="volver">Cancelar</a>
         </div>
 
